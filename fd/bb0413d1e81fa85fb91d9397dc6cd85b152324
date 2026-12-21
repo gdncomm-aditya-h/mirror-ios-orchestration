@@ -1,0 +1,43 @@
+.claude-plugin/plugin.json
+  s_0ea71a4f9fde33::t_1beb538083ba99 3
+VERSION
+  s_0ea71a4f9fde33::t_1beb538083ba99 1
+scripts/tests/test_jenkins_flow.py
+  s_0ea71a4f9fde33::t_d9e0b6760b360d 1-204
+CHANGELOG.md
+  s_0ea71a4f9fde33::t_1beb538083ba99 5
+scripts/tests/test_gate.py
+  s_0ea71a4f9fde33::t_d9e0b6760b360d 133-154
+  s_0ea71a4f9fde33::t_2eae669ec6a889 132
+scripts/jenkins_flow.py
+  s_0ea71a4f9fde33::t_d9e0b6760b360d 1-231
+skills/jenkins-orchestration/SKILL.md
+  s_0ea71a4f9fde33::t_d6465fac3b6aaa 1-50
+tools/sync_from_pr.sh
+  s_0ea71a4f9fde33::t_d6465fac3b6aaa 15
+README.md
+  s_0ea71a4f9fde33::t_1beb538083ba99 37
+skills/ticket-to-pr/SKILL.md
+  s_0ea71a4f9fde33::t_d9e0b6760b360d 4,13
+  s_0ea71a4f9fde33::t_051f3c16e82b72 14
+docs/superpowers/plans/2026-12-21-jenkins-takeover-flow.md
+  s_0ea71a4f9fde33::t_4bb6c75f4853a8 1-83
+scripts/tests/test_slots.py
+  s_0ea71a4f9fde33::t_d9e0b6760b360d 179-197
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "fdbb0413d1e81fa85fb91d9397dc6cd85b152324",
+  "prompts": {},
+  "sessions": {
+    "s_0ea71a4f9fde33": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7bb22dbb-6fac-4b99-85a9-799687caa8a8",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "aditya.h <aditya.h@gdn-commerce.com>"
+    }
+  }
+}
