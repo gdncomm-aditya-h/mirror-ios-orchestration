@@ -112,7 +112,7 @@ Files to change:
 Cover behavior, UI, API contract, data shape, as relevant. Include code snippets only for key changes.
 
 ## 3. Implementation steps
-Ordered, small steps. Each step names files and is independently verifiable.
+Ordered, small steps. Each step names files and is independently verifiable. Give each step an `Est. lines` value (added plus deleted, tests and generated files excluded) and end with the total. `ticket-to-pr` compares that total with the size cap.
 
 ## 4. Risks and recommendations
 | Risk | Impact | Likelihood | Mitigation / recommendation |
@@ -148,5 +148,6 @@ How to disable or revert (feature flag, config, revert commit).
 
 ## Step 3: Deliver and stop
 
+- Before showing or saving the plan, for its prose (not code, paths or tables): If the humanizer skill is installed, run it on this text before posting; if not, post it as is.
 - **On its own:** show the plan in chat. With `--save`, or when asked, write it to `~/.claude/ios-ticket-flow/plans/<TICKET-KEY>-<short-slug>.md` (outside the repo, so nothing can be staged by accident). Never save the plan inside the repo unless the user asks. End with: confirmation that no open questions remain, and one line: "Plan ready. To take this ticket to a PR, run `/ticket-to-pr <KEY>`; it plans again in plan mode and asks for your approval." Do not edit code.
 - **In the flow:** the plan is in the plan-mode plan file. Return to `ticket-to-pr`, which runs `enrich-plan` next.

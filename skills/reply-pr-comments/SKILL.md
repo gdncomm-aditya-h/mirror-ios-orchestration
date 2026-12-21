@@ -13,12 +13,21 @@ Track the steps below with the task list.
 ## 1. Preconditions
 
 - Preflight: run `python3 <skill_dir>/../../scripts/doctor.py --preflight --need git,gh`. Silent means ready (tool results are cached for 24 hours). A `BLOCKER:` line means this skill cannot run: show it with its fix and stop. `WARN:` lines: mention once and continue.
-- Work only in the one dedicated worktree, never in the user's main checkout, and never create a second worktree. Reuse keeps disk use low and keeps build caches warm (the path must stay the same).
-  1. Find the main repo: the cwd's `git rev-parse --git-common-dir` parent. Its `origin` URL must match the PR's `<owner>/<repo>`, else stop and ask.
-  2. Worktree path: `<pool>/pr-reply`, where `<pool>` is the output of `python3 <skill_dir>/../../scripts/ticket_slots.py --repo <owner>/<repo> pool-dir` run in the main repo. If it does not exist, create it once: `git worktree add --detach <path> origin/<headRefName>`. Never remove it.
-  3. In the worktree: `git status --porcelain` must be empty, else stop and ask (never stash or discard). Then `git fetch origin <headRefName>` and take the remote tip from `git rev-parse FETCH_HEAD`. Never use `origin/<headRefName>`: the clone may fetch only its default branch, so that ref can be stale. If the local branch `<headRefName>` exists and `git rev-list FETCH_HEAD..<headRefName>` is not empty, it holds commits that are not pushed: stop and ask, never reset it. Otherwise run `git checkout -B <headRefName> FETCH_HEAD`. Switching branches is allowed here because this worktree is only for this skill. If git refuses because the branch is checked out in another worktree, stop and ask.
-  4. Run every later step (fix, build, commit, push) inside this worktree. After the run, leave the worktree in place on the PR branch.
-- The user runs one PR fix at a time. If the worktree has uncommitted changes, treat that as another run in progress and stop.
+- Work only in a ticket slot, never in the user's main checkout. Read `headRefName` and `baseRefName` with `gh pr view <url> --json headRefName,baseRefName`, then follow "Slot for a PR branch" below. Run every later step (fix, build, commit, push) inside that slot.
+
+### Slot for a PR branch
+
+`pr-watch` and `testforge-verify` use these same steps. `<scripts>` is `<skill_dir>/../../scripts`.
+
+1. Find the main repo: the cwd's `git rev-parse --git-common-dir` parent. Its `origin` URL must match the PR's `<owner>/<repo>`, else stop and ask. Key = the ticket key in `headRefName` (`[A-Z]+-\d+`), else `PR-<number>`.
+2. From the main repo: `python3 <scripts>/ticket_slots.py --repo <owner>/<repo> acquire <KEY> --branch <headRefName> --base <baseRefName> --type pr --prefix pr`. It prints JSON with `worktree`, `slot`, `simulator.udid` and `claimed`. It picks the slot that last held this branch, so the build starts warm.
+   - `claimed` false: a `ticket-to-pr` run (or a crashed one) still owns this ticket's slot. Stop, show `ticket_slots.py status`, and ask. Never work in or release that slot.
+   - Exit 3 (every slot busy): show the table it printed and ask which slot to release with `ticket_slots.py --repo <owner>/<repo> release <letter>`. Run it only after the engineer names one.
+   - Exit 4 (the slot has uncommitted changes, or setup failed): treat it as another run in progress. Stop and ask. Never stash or discard.
+   - `claimed` true but `git status --porcelain` in the slot is not empty: the slot was released earlier with leftover edits still on this branch. Never build on or commit leftover edits: release the slot again (plain `release <KEY>`, which keeps them), show the files, and ask.
+3. In the slot: `git fetch origin <headRefName>`. If `git rev-list FETCH_HEAD..HEAD` is not empty, the local branch holds commits that are not pushed: stop and ask, never reset it. Otherwise `git merge --ff-only FETCH_HEAD`.
+4. Build, test and drive the simulator in the slot with its `simulator.udid` (`-destination 'platform=iOS Simulator,id=<udid>'`).
+5. At the end of the run, only when `claimed` was true: `python3 <scripts>/ticket_slots.py --repo <owner>/<repo> release <KEY>` from the main repo. It keeps the warm worktree, DerivedData and packages for next time.
 
 ## 2. Fetch
 
@@ -54,7 +63,7 @@ Build with the repo's own method and run the tests the change touches. For iOS s
 
 ## 7. Reply and resolve
 
-Only after the push succeeded (or when nothing needed pushing). Write every reply in plain, short English for teammates: one to three sentences, name the file and what changed.
+Only after the push succeeded (or when nothing needed pushing). Write every reply in plain, short English for teammates: one to three sentences, name the file and what changed. If the humanizer skill is installed, run it on this text before posting; if not, post it as is.
 
 | Thread | Reply | Resolve |
 |---|---|---|

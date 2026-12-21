@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reclaim disk used by the ticket flow. Dry run unless --apply.
 
-  clean.py [--repo owner/repo] [--apply] [--categories logs,evidence,slots] [--slots a,b]
+  clean.py [--repo owner/repo] [--apply] [--categories logs,evidence,slots,pr-reply] [--slots a,b]
            [--older-than DAYS] [--log-max-mb MB]
 
 logs      build logs above --log-max-mb (default 50) are cut to their last 5000 lines
@@ -9,6 +9,7 @@ evidence  ticket folders in <flow home>/evidence older than --older-than days (d
           open or draft PR (asked in the default repo, the reviewed repos and the repo each folder's `.repo` names),
           a claimed slot, an armed gate or a worktree. A failed `gh` call keeps every folder.
 slots     DerivedData and SwiftPackages of the chosen free slots (never selected by default)
+pr-reply  the retired <pool>/pr-reply worktree, removed only when it has no uncommitted changes (never by default)
 Default categories: logs,evidence. Exit 0 on success, 2 on bad input.
 """
 import argparse
@@ -139,8 +140,8 @@ def main(argv=None):
     ap.add_argument("--log-max-mb", type=int, default=50)
     args = ap.parse_args(argv)
     cats = set(args.categories.split(","))
-    if not cats <= {"logs", "evidence", "slots"}:
-        print("error: --categories takes logs, evidence, slots", file=sys.stderr)
+    if not cats <= {"logs", "evidence", "slots", "pr-reply"}:
+        print("error: --categories takes logs, evidence, slots, pr-reply", file=sys.stderr)
         return 2
     now = time.time()
     evidence = flowconfig.home() / "evidence"
@@ -185,6 +186,19 @@ def main(argv=None):
             else:
                 print(f"slot-{s}: would clear DerivedData and SwiftPackages (next build there is a full build)")
         rows.append(("slots", len(picked), None, "DerivedData and SwiftPackages of free slots"))
+    if "pr-reply" in cats:
+        wt = pool / "pr-reply"
+        size = tree_size(wt) if wt.is_dir() else 0
+        if not wt.is_dir():
+            rows.append(("pr-reply", 0, 0, "none"))
+        elif ticket_slots.run("git", "status", "--porcelain", cwd=wt, check=False):
+            print("pr-reply: kept (uncommitted changes)")
+            rows.append(("pr-reply", 0, 0, "kept: uncommitted changes"))
+        else:
+            if args.apply:
+                ticket_slots.run("git", "worktree", "remove", str(wt), cwd=wt)
+            rows.append(("pr-reply", 1, size, "remove the retired pr-reply worktree (its branch stays)"))
+            freed += size
 
     print(f"{'category':<10} {'items':>5} {'size':>7}  action")
     for name, n, size, note in rows:

@@ -1,6 +1,6 @@
 ---
 name: setup
-description: setup - One-time setup for the iOS ticket flow. Checks which plugins the flow needs (mobileapps-foundation and security-review required; superpowers, ponytail and ecc optional), lists what is missing, asks per plugin, and installs the ones you approve with the claude CLI. Use on a new machine, when a flow step says a plugin is missing, or for /setup. Never runs during a ticket flow.
+description: setup - One-time setup for the iOS ticket flow. Checks which plugins the flow needs (mobileapps-foundation and security-review required; superpowers, ponytail, ecc and humanizer optional), lists what is missing, asks per plugin, and installs the ones you approve with the claude CLI. Use on a new machine, when a flow step says a plugin is missing, or for /setup. Never runs during a ticket flow.
 ---
 
 # setup
@@ -21,5 +21,6 @@ Installs plugins the flow calls. It changes the engineer's Claude plugin configu
 | superpowers | `anthropics/claude-plugins-official` | `claude plugin install superpowers@claude-plugins-official` |
 | ponytail | `DietrichGebert/ponytail` | `claude plugin install ponytail@ponytail` |
 | ecc | `affaan-m/ECC` | `claude plugin install ecc@ecc` |
+| humanizer | `blader/humanizer` | `claude plugin install humanizer@humanizer` (optional: makes Jira comments, PR replies and plans read less like AI; a copy in `~/.claude/skills/humanizer` also counts) |
 
 Tools that are not plugins (`gh`, `jq`, Xcode) are reported by `flow-doctor`, not installed here.
