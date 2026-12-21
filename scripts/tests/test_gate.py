@@ -130,6 +130,29 @@ class GateTest(unittest.TestCase):
         (self.repo / "a.txt").write_text("two\n")
         self.assertEqual(self.bash("git commit -m x"), "deny")
 
+    def test_jenkins_branch_after_soft_reset_is_gated_like_local_work(self):
+        # Jenkins commits its work on ai/<KEY>. Committed, it is invisible to the gate (no changed file to hash),
+        # so the takeover soft-resets to the base and the gate then covers it like local work.
+        e = env(self.home)
+        (self.repo / "a.txt").write_text("jenkins\n")
+        git(self.repo, "add", "-A", e=e)
+        git(self.repo, "commit", "-q", "-m", "jenkins work", e=e)
+        self.cli("mark-active", "IOS-1")
+        self.assertEqual(self.verify().returncode, 0)
+        marker = self.home / "state" / "gate" / "verified" / "IOS-1"
+        self.assertNotIn("a.txt", json.loads(marker.read_text()))  # verified, yet it covers none of Jenkins's files
+        self.cli("clear", "IOS-1")
+        git(self.repo, "reset", "-q", "--soft", "origin/develop", e=e)
+        self.cli("mark-active", "IOS-1")
+        push = "git push --force-with-lease origin HEAD:adit/improvement/IOS-1"
+        self.assertEqual(self.bash(push), "deny")
+        self.assertEqual(self.verify().returncode, 0)
+        self.assertIn("a.txt", json.loads(marker.read_text()))
+        self.assertEqual(self.bash(push), "allow")
+        self.assertEqual(self.bash("git commit -m x"), "allow")
+        (self.repo / "a.txt").write_text("edited after verify\n")
+        self.assertEqual(self.bash("git commit -m x"), "deny")
+
     def test_verified_work_can_be_committed_in_several_steps(self):
         (self.repo / "b.txt").write_text("one\n")
         self.cli("mark-active", "IOS-1")

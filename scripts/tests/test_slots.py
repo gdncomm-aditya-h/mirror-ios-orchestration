@@ -176,6 +176,25 @@ class PoolTest(unittest.TestCase):
     def state(self, repo):
         return json.loads(self.run_slots(repo, "state").stdout)
 
+    def test_acquire_checks_out_an_existing_remote_branch_untouched(self):
+        # Takeover of a Jenkins PR: `--branch ai/<KEY>` names a branch that exists only on origin.
+        repo = self.app_repo()
+        e = env(self.home)
+        git(repo, "switch", "-q", "-c", "ai/IOS-1", e=e)
+        (repo / "jenkins.txt").write_text("j\n")
+        git(repo, "add", "-A", e=e)
+        git(repo, "commit", "-q", "-m", "jenkins work", e=e)
+        git(repo, "push", "-q", "origin", "ai/IOS-1", e=e)
+        tip = git(repo, "rev-parse", "HEAD", e=e)
+        git(repo, "switch", "-q", "develop", e=e)
+        git(repo, "branch", "-q", "-D", "ai/IOS-1", e=e)
+        out = json.loads(self.run_slots(repo, "acquire", "IOS-1", "--type", "improvement", "--base", "develop",
+                                        "--prefix", "jane", "--branch", "ai/IOS-1").stdout)
+        wt = Path(out["worktree"])
+        self.assertEqual((out["branch"], out["reused"]), ("ai/IOS-1", True))
+        self.assertEqual(self.wgit(wt, "rev-parse", "HEAD"), tip)
+        self.assertTrue((wt / "jenkins.txt").exists())
+
     def test_state_lists_dirty_slot(self):
         repo = self.app_repo()
         wt = self.acquire_slot(repo)

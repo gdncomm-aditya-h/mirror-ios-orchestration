@@ -12,7 +12,7 @@ set -eu
 SRC_REPO=${SRC_REPO:-gdncomm/agent-plugins}
 SRC_BRANCH=${SRC_BRANCH:-ios-orchestration-improvements}
 PLUGIN=plugins/mobileapps/ios
-SKILLS="ticket-to-pr plan-from-ticket enrich-plan verify-ticket testforge-verify audit-changes sdk-inject-test review-open-prs reply-pr-comments rank-my-tickets ticket-status pr-watch wrap-up publish-doc flow-config flow-doctor setup clean"
+SKILLS="ticket-to-pr jenkins-orchestration plan-from-ticket enrich-plan verify-ticket testforge-verify audit-changes sdk-inject-test review-open-prs reply-pr-comments rank-my-tickets ticket-status pr-watch wrap-up publish-doc flow-config flow-doctor setup clean"
 HERE=$(cd "$(dirname "$0")/.." && pwd)
 MODE=${1:-sync}
 
