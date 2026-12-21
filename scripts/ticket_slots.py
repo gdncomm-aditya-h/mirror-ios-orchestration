@@ -5,6 +5,7 @@
   ticket_slots.py release <KEY|slot-letter> [--dirty-action keep|stash|commit|push|discard]
   ticket_slots.py state           JSON list of the slots: branch, ticket, merged, last commit, changed files
   ticket_slots.py packages <KEY>  re-check the Swift packages of the ticket's slot (download only when they changed)
+  ticket_slots.py rekey <OLD> <NEW> --branch <name>   move a ticket's slot, branch, evidence and baseline to a subtask key
   ticket_slots.py status
   ticket_slots.py pool-dir        print this repo's worktree pool folder
 
@@ -15,7 +16,9 @@ app repo      A pool of long-lived worktrees slot-a, slot-b, ... each with its o
               flowconfig.py (default 4 for BlibliIOSApp, 1 for other app repos).
 package repo  No pool. One plain worktree per ticket: <pool>/<KEY>. `release` removes it when it is clean.
 
-acquire prints one JSON object on stdout: kind, worktree, branch, reused and, for app repos, slot, simulator, packages.
+acquire prints one JSON object on stdout: kind, worktree, branch, reused, claimed (false when the key already held a
+slot, so the caller must not release it) and, for app repos, slot, simulator, packages. `release` records the slot's
+branch in <slot>.last, and acquire tries the free slot that last held the requested branch first (warm build).
 Exit codes: 0 ok, 3 every slot busy (table on stderr), 4 setup failed (reason on stderr; the slot is released).
 
 Pool folder: <main checkout parent>/worktrees/<repo>/. BlibliIOSApp keeps using the older <parent>/worktrees/ when a
@@ -118,6 +121,14 @@ def info(st, slot):
     try:
         return json.loads((st / f"{slot}.json").read_text())
     except (OSError, ValueError):
+        return None
+
+
+def last_branch(st, slot):
+    """Branch the slot was on when it was last released, or None."""
+    try:
+        return (st / f"{slot}.last").read_text().strip() or None
+    except OSError:
         return None
 
 
@@ -306,11 +317,16 @@ def switch_branch(root, wt, branch, base):
     if run("git", "branch", "--show-current", cwd=wt) == branch:
         return True  # resuming: the worktree is already on the ticket branch
     reused = bool(run("git", "branch", "--list", branch, cwd=root))
+    if not reused:  # a clone may fetch only its default branch; ask for this one by name (absent on origin: no-op)
+        run("git", "fetch", "origin", f"+refs/heads/{branch}:refs/remotes/origin/{branch}", cwd=root, check=False)
     if reused:
         run("git", "switch", branch, cwd=wt)
     elif run("git", "branch", "-r", "--list", f"origin/{branch}", cwd=root):
         reused = True
-        run("git", "switch", "--track", "-c", branch, f"origin/{branch}", cwd=wt)
+        run("git", "switch", "--no-track", "-c", branch, f"origin/{branch}", cwd=wt)
+        # set the upstream by hand: --track refuses a ref outside the clone's fetch refspec
+        run("git", "config", f"branch.{branch}.remote", "origin", cwd=wt)
+        run("git", "config", f"branch.{branch}.merge", f"refs/heads/{branch}", cwd=wt)
     else:
         run("git", "switch", "--no-track", "-c", branch, f"origin/{base}", cwd=wt)
     return reused
@@ -359,9 +375,10 @@ def acquire_package(root, pool, st, args):
     branch = args.branch or f"{args.prefix}/{args.type}/{args.key}"
     check_clean(wt, args.key, branch)
     reused = switch_branch(root, wt, branch, args.base)
+    claimed = not (st / f"{args.key}.json").exists()
     (st / f"{args.key}.json").write_text(json.dumps({"key": args.key, "since": time.time(), "kind": "package"}))
     print(json.dumps({"kind": "package", "worktree": str(wt), "branch": branch, "reused": reused,
-                      "simulator": None, "packages": "not needed"}, indent=2))
+                      "simulator": None, "packages": "not needed", "claimed": claimed}, indent=2))
 
 
 def acquire(args):
@@ -383,7 +400,9 @@ def acquire(args):
     letters = slot_letters(flowconfig.slots_for(cfg, repo, kind))
     st.mkdir(parents=True, exist_ok=True)
     errors, mine = [], holder(st, args.key, letters)
-    for s in ([mine] if mine else letters):
+    branch = args.branch or f"{args.prefix}/{args.type}/{args.key}"
+    warm = sorted(letters, key=lambda s: last_branch(st, s) != branch)  # the slot that last held this branch builds warm
+    for s in ([mine] if mine else warm):
         if not mine:
             try:
                 (st / f"{s}.lock").mkdir()  # mkdir is atomic: two sessions cannot claim the same slot
@@ -391,7 +410,8 @@ def acquire(args):
                 continue
             (st / f"{s}.json").write_text(json.dumps({"key": args.key, "since": time.time()}))
         try:
-            print(json.dumps(setup_app(main, pool / f"slot-{s}", st, s, args, profile), indent=2))
+            print(json.dumps({**setup_app(main, pool / f"slot-{s}", st, s, args, profile), "claimed": not mine},
+                             indent=2))
             return
         except Fail as e:  # e.g. dirty slot: free it and try the next one
             if not mine:
@@ -439,6 +459,9 @@ def release(args):
         for f in ctx.glob("*.md"):
             shutil.move(f, arch / f"{f.stem}-{datetime.date.today()}.md")
     mod, untracked = changes(wt) if wt.exists() else ([], [])
+    current = run("git", "branch", "--show-current", cwd=wt, check=False) if wt.exists() else ""
+    if current:
+        (st / f"{slot}.last").write_text(current)
     if (mod or untracked) and args.dirty_action != "keep":
         claim = info(st, slot)
         print(dirty_action(wt, pool, slot, claim["key"] if claim else None, args.dirty_action))
@@ -447,6 +470,53 @@ def release(args):
         run("git", "switch", "--detach", cwd=wt, check=False)  # frees the branch for a later re-acquire
     free(st, slot)
     print(f"released slot-{slot}")
+
+
+def rekey(args):
+    """Move a ticket's claim, branch, evidence and baseline to another key (a subtask). Leaves the files untouched."""
+    root = Path(run("git", "rev-parse", "--show-toplevel"))
+    repo = repo_for(args, root)
+    cfg = flowconfig.load()
+    kind = cfg["profile"].get(repo) or repo_profile.detect(root, repo.split("/")[-1])["kind"]
+    main, pool, st = pool_dirs(repo, root)
+    if kind == "package":
+        slot, wt, claim = None, pool / args.old, info(st, args.old)
+        if not claim:
+            raise Fail(f"{args.old}: no worktree held")
+        if (st / f"{args.new}.json").exists() or (pool / args.new).exists():
+            raise Fail(f"{args.new} already holds a worktree")
+    else:
+        letters = slot_letters(flowconfig.slots_for(cfg, repo, "app"))
+        slot = holder(st, args.old, letters)
+        if not slot:
+            raise Fail(f"{args.old}: no slot held")
+        if holder(st, args.new, letters):
+            raise Fail(f"{args.new} already holds a slot")
+        wt, claim = pool / f"slot-{slot}", info(st, slot)
+    current = run("git", "branch", "--show-current", cwd=wt)
+    if run("git", "ls-remote", "--heads", "origin", current, cwd=wt):
+        raise Fail(f"{current} is already on origin: a pushed branch is not renamed")
+    if run("git", "branch", "--list", args.branch, cwd=main):
+        raise Fail(f"branch {args.branch} already exists")
+    run("git", "branch", "-m", args.branch, cwd=wt)
+    claim["key"] = args.new
+    if kind == "package":
+        try:
+            run("git", "worktree", "move", str(wt), str(pool / args.new), cwd=main)
+        except Fail:
+            run("git", "branch", "-m", current, cwd=wt, check=False)  # undo: leave the ticket exactly as it was
+            raise
+        wt = pool / args.new
+        (st / f"{args.new}.json").write_text(json.dumps(claim))
+        (st / f"{args.old}.json").unlink()
+    else:
+        (st / f"{slot}.json").write_text(json.dumps(claim))
+    home = flowconfig.home()
+    for old, new in ((home / "evidence" / args.old, home / "evidence" / args.new),
+                     (home / "baselines" / f"{args.old}.json", home / "baselines" / f"{args.new}.json")):
+        if old.exists() and not new.exists():
+            shutil.move(str(old), str(new))
+    print(json.dumps({"slot": slot, "worktree": str(wt), "branch": args.branch, "key": args.new}, indent=2))
 
 
 def busy_reason(st, slot, wt):
@@ -525,6 +595,10 @@ def main():
     r = sub.add_parser("release")
     r.add_argument("target")
     r.add_argument("--dirty-action", choices=["keep", "stash", "commit", "push", "discard"], default="keep")
+    rk = sub.add_parser("rekey")
+    rk.add_argument("old")
+    rk.add_argument("new")
+    rk.add_argument("--branch", required=True)
     k = sub.add_parser("packages")
     k.add_argument("key")
     c = sub.add_parser("clean-cache")
@@ -540,6 +614,8 @@ def main():
             recheck_packages(args)
         elif args.cmd == "release":
             release(args)
+        elif args.cmd == "rekey":
+            rekey(args)
         elif args.cmd == "clean-cache":
             clean_cache(args)
         elif args.cmd == "pool-dir":

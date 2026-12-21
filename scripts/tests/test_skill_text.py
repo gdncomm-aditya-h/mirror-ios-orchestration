@@ -25,6 +25,93 @@ class ReviewSkillTextTest(unittest.TestCase):
             self.assertIn(text, REVIEW)
 
 
+SKILLS = SCRIPTS.parent / "skills"
+
+
+def text(name):
+    return (SKILLS / name / "SKILL.md").read_text()
+
+
+class PrSlotTextTest(unittest.TestCase):
+    def test_no_skill_uses_the_pr_reply_worktree_any_more(self):
+        for name in ("reply-pr-comments", "pr-watch", "testforge-verify"):
+            self.assertNotIn("pr-reply", text(name), name)
+
+    def test_reply_defines_the_slot_procedure(self):
+        t = text("reply-pr-comments")
+        for s in ("### Slot for a PR branch", "--type pr --prefix pr", "PR-<number>", "`claimed`", "release <KEY>"):
+            self.assertIn(s, t)
+
+    def test_watch_and_testforge_use_it(self):
+        self.assertGreaterEqual(text("pr-watch").count("Slot for a PR branch"), 2)
+        self.assertIn("Slot for a PR branch", text("testforge-verify"))
+
+    def test_clean_offers_the_retired_worktree(self):
+        self.assertIn("pr-reply", text("clean"))
+
+
+class SizeCheckTextTest(unittest.TestCase):
+    CARD = ("Leave as is (one PR)", "Several PRs in this ticket", "Subtasks", "Other")
+
+    def test_ticket_to_pr_checks_size_twice_and_splits(self):
+        t = text("ticket-to-pr")
+        for s in (*self.CARD, "Manual (Recommended)", "Automatic", "## Parts", "`todo`", "`in progress`", "`pr open`",
+                  "`merged`", "<prefix>/<type>/<KEY>-part-<n>", "~/.claude/ios-ticket-flow/parts/<KEY>/part-<n>.patch",
+                  "diff_size.py --base origin/<base>", "rekey", "mark-active <NEW>", "createJiraIssue", "Sub-task",
+                  "never moved", "(part n/N)", "labels, components, fix versions, priority and epic"):
+            self.assertIn(s, t)
+        card = [t.index(f"{n}. `{o}") for n, o in enumerate(self.CARD, 1)]
+        self.assertEqual(card, sorted(card))
+
+    def test_plan_estimates_lines(self):
+        self.assertIn("Est. lines", text("plan-from-ticket"))
+
+    def test_wrap_up_handles_parts(self):
+        t = text("wrap-up")
+        for s in ("## Parts", "`merged`", "Part <n+1> of <N> is next: run /ticket-to-pr <KEY>",
+                  "not the last part", "Automatic"):
+            self.assertIn(s, t)
+
+    def test_flow_config_sets_the_cap(self):
+        self.assertIn("sizeCap", text("flow-config"))
+
+
+HUMANIZE = "If the humanizer skill is installed, run it on this text before posting; if not, post it as is."
+
+
+class HumanizerTextTest(unittest.TestCase):
+    def test_prose_skills_humanize_when_installed(self):
+        for name in ("ticket-to-pr", "reply-pr-comments", "review-open-prs", "plan-from-ticket", "enrich-plan",
+                     "publish-doc"):
+            self.assertIn(HUMANIZE, text(name), name)
+
+    def test_setup_and_doctor_recommend_it(self):
+        self.assertIn("humanizer", text("setup"))
+        self.assertIn("humanizer", text("flow-doctor"))
+
+    def test_not_applied_to_reports(self):
+        self.assertNotIn("humanizer", text("wrap-up"))
+
+
+class ReviewFixTextTest(unittest.TestCase):
+    def test_package_rekey_leaves_the_worktree_first(self):
+        t = text("ticket-to-pr")
+        self.assertIn("leave the worktree before `rekey`", t)
+        self.assertIn("re-enter at the `worktree` path `rekey` prints", t)
+
+    def test_subtask_patches_have_a_path_and_are_applied(self):
+        t = text("ticket-to-pr")
+        self.assertIn("~/.claude/ios-ticket-flow/parts/<SUBTASK>/part-1.patch", t)
+        self.assertIn("For a part or a subtask with a saved patch", t)
+
+    def test_parts_table_records_each_branch_and_wrap_up_matches_it(self):
+        self.assertIn("`Part`, `Key`, `Branch`, `Scope`", text("ticket-to-pr"))
+        self.assertIn("whose `Branch` equals the merged PR's `headRefName`", text("wrap-up"))
+
+    def test_slot_with_leftover_edits_is_never_used(self):
+        self.assertIn("leftover edits", text("reply-pr-comments"))
+
+
 if __name__ == "__main__":
     unittest.main()
 

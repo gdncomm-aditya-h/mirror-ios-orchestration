@@ -63,7 +63,15 @@ PLUGINS = (
      "security loop of audit-changes: the gate refuses to verify without it"),
     ("ponytail", "ponytail", "DietrichGebert/ponytail", False, "audit and review loops"),
     ("ecc", "ecc", "affaan-m/ECC", False, "fallback reviewer when ponytail is missing"),
+    ("humanizer", "humanizer", "blader/humanizer", False,
+     "rewrites Jira comments, PR replies and plans so they read less like AI"),
 )
+
+
+def loose_skill(name):
+    """True when the plugin is installed as a plain skill folder instead (for example `npx skills add`)."""
+    root = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
+    return (root / "skills" / name / "SKILL.md").exists()
 
 
 def installed_plugins():
@@ -85,7 +93,7 @@ def check_plugins():
     if state is None:
         return [("plugins", "unknown", "cannot read the Claude plugin list (another client?), not checked")]
     have = state[0]
-    rows = [(name, "ok" if f"{name}@{market}" in have else ("MISSING" if required else "not installed"),
+    rows = [(name, "ok" if f"{name}@{market}" in have or loose_skill(name) else ("MISSING" if required else "not installed"),
              why + ("" if required else ". optional"))
             for name, market, _, required, why in PLUGINS]
     if all(status != "ok" for name, status, _ in rows if name in ("ponytail", "ecc")):
@@ -102,7 +110,7 @@ def missing_plugins():
     return [{"name": name, "required": required, "why": why,
              "commands": ([["claude", "plugin", "marketplace", "add", source]] if market not in markets else [])
              + [["claude", "plugin", "install", f"{name}@{market}"]]}
-            for name, market, source, required, why in PLUGINS if f"{name}@{market}" not in have]
+            for name, market, source, required, why in PLUGINS if f"{name}@{market}" not in have and not loose_skill(name)]
 
 
 def check_config():

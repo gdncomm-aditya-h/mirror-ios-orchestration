@@ -30,6 +30,15 @@ class ConfigTest(unittest.TestCase):
         os.environ.pop("IOS_TICKET_FLOW_HOME", None)
         self.tmp.cleanup()
 
+
+    def test_size_cap_default_and_range(self):
+        cfg = flowconfig.load()
+        self.assertEqual(cfg["sizeCap"], 500)
+        for bad in ("49", "10001", "abc"):
+            with self.assertRaises(ValueError):
+                flowconfig.set_value(cfg, "sizeCap", bad)
+        flowconfig.set_value(cfg, "sizeCap", "800")
+        self.assertEqual(cfg["sizeCap"], 800)
     def test_defaults_when_missing(self):
         cfg = flowconfig.load()
         self.assertEqual(cfg["defaultRepo"], "gdncomm/BlibliIOSApp")

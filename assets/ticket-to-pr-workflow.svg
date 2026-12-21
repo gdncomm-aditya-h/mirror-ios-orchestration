@@ -1,4 +1,4 @@
-<svg viewBox="0 0 940 3419" width="940" height="3419" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="Target design of the ticket to PR flow: repo and key resolution, health check, client capability branch, plan mode with approval, slot or worktree by repo profile, implement, audit, verify, optional SDK test, draft PR, Jira evidence and release, with the three gate states">
+<svg viewBox="0 0 940 3737" width="940" height="3737" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="Target design of the ticket to PR flow: repo and key resolution, health check, client capability branch, plan mode with approval, slot or worktree by repo profile, implement, audit, verify, optional SDK test, draft PR, Jira evidence and release, with the three gate states">
 <style>
 :root{--bg:#f3f5f8;--surface:#fff;--line:#c4ccd6;--fg:#18202a;--muted:#5a6878;--team:#2457c5;--own:#0b7a6b;--sp:#6b46c1;--pt:#b0397f;--ag:#6d6f12;--warn:#b86e00;--bad:#c0392b;--ok:#1f8a4c;--tool:#4b5968;--sans:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
 @media (prefers-color-scheme:dark){:root{--bg:#0e1319;--surface:#161c24;--line:#2d3743;--fg:#e3e9f0;--muted:#92a0b0;--team:#7fa6ff;--own:#4fd1bd;--sp:#b79cff;--pt:#ff9ad0;--ag:#c9cd5b;--warn:#f0b04a;--bad:#ff8a7a;--ok:#5fd38d;--tool:#a9b6c4}}
@@ -33,25 +33,25 @@ svg text{font-family:var(--sans)}
 .ttl{font-size:20px;font-weight:600;fill:var(--fg)}
 .lg{font-size:11px;fill:var(--muted)}
 </style>
-<rect width="940" height="3419" fill="var(--surface)"/>
+<rect width="940" height="3737" fill="var(--surface)"/>
 <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9 z" class="arh"/></marker></defs>
-<rect x="18" y="24" width="22" height="1573" rx="3" class="band-off"/>
-<text x="33" y="810.5" transform="rotate(-90 33 810.5)" text-anchor="middle" class="bandt">not armed yet</text>
-<rect x="18" y="1597" width="22" height="761" rx="3" class="band-bad"/>
-<text x="33" y="1977.5" transform="rotate(-90 33 1977.5)" text-anchor="middle" class="bandt">HOOK · denies commit, push, PR create</text>
-<line x1="40" y1="1597" x2="486" y2="1597" class="hair"/><circle cx="29" cy="1597" r="4" class="pin"/>
-<rect x="18" y="2358" width="22" height="372" rx="3" class="band-ok"/>
-<text x="33" y="2544.0" transform="rotate(-90 33 2544.0)" text-anchor="middle" class="bandt">UNLOCKED</text>
-<line x1="40" y1="2358" x2="486" y2="2358" class="hair"/><circle cx="29" cy="2358" r="4" class="pin"/>
-<rect x="18" y="2730" width="22" height="617" rx="3" class="band-off"/>
-<text x="33" y="3038.5" transform="rotate(-90 33 3038.5)" text-anchor="middle" class="bandt">cleared</text>
-<line x1="40" y1="2730" x2="486" y2="2730" class="hair"/><circle cx="29" cy="2730" r="4" class="pin"/>
-<line x1="62" y1="26" x2="62" y2="1236" class="br"/>
-<text x="80" y="631.0" transform="rotate(-90 80 631.0)" text-anchor="middle" class="ph">PLAN MODE · read-only</text>
-<line x1="62" y1="1240" x2="62" y2="2085" class="br"/>
-<text x="80" y="1662.5" transform="rotate(-90 80 1662.5)" text-anchor="middle" class="ph">BUILD · auto mode</text>
-<line x1="62" y1="2089" x2="62" y2="3345" class="br"/>
-<text x="80" y="2717.0" transform="rotate(-90 80 2717.0)" text-anchor="middle" class="ph">VERIFY AND SHIP</text>
+<rect x="18" y="24" width="22" height="1718" rx="3" class="band-off"/>
+<text x="33" y="883.0" transform="rotate(-90 33 883.0)" text-anchor="middle" class="bandt">not armed yet</text>
+<rect x="18" y="1742" width="22" height="761" rx="3" class="band-bad"/>
+<text x="33" y="2122.5" transform="rotate(-90 33 2122.5)" text-anchor="middle" class="bandt">HOOK · denies commit, push, PR create</text>
+<line x1="40" y1="1742" x2="486" y2="1742" class="hair"/><circle cx="29" cy="1742" r="4" class="pin"/>
+<rect x="18" y="2503" width="22" height="517" rx="3" class="band-ok"/>
+<text x="33" y="2761.5" transform="rotate(-90 33 2761.5)" text-anchor="middle" class="bandt">UNLOCKED</text>
+<line x1="40" y1="2503" x2="486" y2="2503" class="hair"/><circle cx="29" cy="2503" r="4" class="pin"/>
+<rect x="18" y="3020" width="22" height="645" rx="3" class="band-off"/>
+<text x="33" y="3342.5" transform="rotate(-90 33 3342.5)" text-anchor="middle" class="bandt">cleared</text>
+<line x1="40" y1="3020" x2="486" y2="3020" class="hair"/><circle cx="29" cy="3020" r="4" class="pin"/>
+<line x1="62" y1="26" x2="62" y2="1381" class="br"/>
+<text x="80" y="703.5" transform="rotate(-90 80 703.5)" text-anchor="middle" class="ph">PLAN MODE · read-only</text>
+<line x1="62" y1="1385" x2="62" y2="2230" class="br"/>
+<text x="80" y="1807.5" transform="rotate(-90 80 1807.5)" text-anchor="middle" class="ph">BUILD · auto mode</text>
+<line x1="62" y1="2234" x2="62" y2="3663" class="br"/>
+<text x="80" y="2948.5" transform="rotate(-90 80 2948.5)" text-anchor="middle" class="ph">VERIFY AND SHIP</text>
 <line x1="275" y1="145" x2="275" y2="185" class="ln" marker-end="url(#ar)"/>
 <line x1="275" y1="290" x2="275" y2="330" class="ln" marker-end="url(#ar)"/>
 <line x1="275" y1="426" x2="275" y2="466" class="ln" marker-end="url(#ar)"/>
@@ -60,19 +60,21 @@ svg text{font-family:var(--sans)}
 <line x1="275" y1="895" x2="275" y2="935" class="ln" marker-end="url(#ar)"/>
 <line x1="275" y1="1073" x2="275" y2="1113" class="ln" marker-end="url(#ar)"/>
 <line x1="275" y1="1218" x2="275" y2="1258" class="ln" marker-end="url(#ar)"/>
-<line x1="275" y1="1349" x2="275" y2="1389" class="ln" marker-end="url(#ar)"/>
-<line x1="275" y1="1584" x2="275" y2="1610" class="ln" marker-end="url(#ar)"/>
-<line x1="275" y1="1687" x2="275" y2="1727" class="ln" marker-end="url(#ar)"/>
-<line x1="275" y1="1875" x2="275" y2="1915" class="ln" marker-end="url(#ar)"/>
-<line x1="275" y1="2067" x2="275" y2="2107" class="ln" marker-end="url(#ar)"/>
-<line x1="275" y1="2345" x2="275" y2="2371" class="ln" marker-end="url(#ar)"/>
-<line x1="275" y1="2462" x2="275" y2="2502" class="ln" marker-end="url(#ar)"/>
-<line x1="275" y1="2593" x2="275" y2="2633" class="ln" marker-end="url(#ar)"/>
-<line x1="275" y1="2710" x2="275" y2="2750" class="ln" marker-end="url(#ar)"/>
-<line x1="275" y1="2841" x2="275" y2="2881" class="ln" marker-end="url(#ar)"/>
-<line x1="275" y1="2958" x2="275" y2="2998" class="ln" marker-end="url(#ar)"/>
-<line x1="275" y1="3089" x2="275" y2="3129" class="ln" marker-end="url(#ar)"/>
-<line x1="275" y1="3220" x2="275" y2="3260" class="ln" marker-end="url(#ar)"/>
+<line x1="275" y1="1363" x2="275" y2="1403" class="ln" marker-end="url(#ar)"/>
+<line x1="275" y1="1494" x2="275" y2="1534" class="ln" marker-end="url(#ar)"/>
+<line x1="275" y1="1729" x2="275" y2="1755" class="ln" marker-end="url(#ar)"/>
+<line x1="275" y1="1832" x2="275" y2="1872" class="ln" marker-end="url(#ar)"/>
+<line x1="275" y1="2020" x2="275" y2="2060" class="ln" marker-end="url(#ar)"/>
+<line x1="275" y1="2212" x2="275" y2="2252" class="ln" marker-end="url(#ar)"/>
+<line x1="275" y1="2490" x2="275" y2="2516" class="ln" marker-end="url(#ar)"/>
+<line x1="275" y1="2621" x2="275" y2="2661" class="ln" marker-end="url(#ar)"/>
+<line x1="275" y1="2752" x2="275" y2="2792" class="ln" marker-end="url(#ar)"/>
+<line x1="275" y1="2883" x2="275" y2="2923" class="ln" marker-end="url(#ar)"/>
+<line x1="275" y1="3000" x2="275" y2="3040" class="ln" marker-end="url(#ar)"/>
+<line x1="275" y1="3131" x2="275" y2="3171" class="ln" marker-end="url(#ar)"/>
+<line x1="275" y1="3248" x2="275" y2="3288" class="ln" marker-end="url(#ar)"/>
+<line x1="275" y1="3379" x2="275" y2="3419" class="ln" marker-end="url(#ar)"/>
+<line x1="275" y1="3538" x2="275" y2="3578" class="ln" marker-end="url(#ar)"/>
 <rect x="110" y="70" width="330" height="73" rx="5" class="node"/>
 <text x="125" y="90" class="nt">Entry: implement &lt;KEY&gt;</text>
 <text x="125" y="106" class="ns">Skill ticket-to-pr owns the whole flow. Plugin hooks</text>
@@ -163,215 +165,242 @@ svg text{font-family:var(--sans)}
 <g class="chip ag"><rect x="490" y="1025" width="122" height="22" rx="11"/><text x="551.0" y="1040" text-anchor="middle">general-purpose</text></g>
 <text x="490" y="1063" class="note">Blockers (missing DoD, design or copy) are asked once, in one batch.</text>
 <rect x="110" y="1115" width="330" height="101" rx="5" class="node"/>
-<text x="125" y="1135" class="nt">Plan approval</text>
-<text x="125" y="1151" class="ns">ExitPlanMode. The third planned stop, after repo and</text>
-<text x="125" y="1165" class="ns">version (app repos are also asked about trackers</text>
-<text x="125" y="1179" class="ns">while planning). Everything after it runs without</text>
-<text x="125" y="1193" class="ns">questions.</text>
+<text x="125" y="1135" class="nt">Size check 1: the plan's estimate</text>
+<text x="125" y="1151" class="ns">Sum of the plan's Est. lines (tests and generated</text>
+<text x="125" y="1165" class="ns">files excluded) against sizeCap, 500 by default.</text>
+<text x="125" y="1179" class="ns">Above it, one card: one PR, several sequential PRs,</text>
+<text x="125" y="1193" class="ns">one Jira subtask per PR, or other.</text>
 <path d="M418 1156 l9 9 l-9 9 l-9 -9 z" class="gu"/>
 <line x1="442" y1="1137" x2="486" y2="1137" class="dash"/>
-<g class="chip tool"><rect x="490" y="1119" width="102" height="22" rx="11"/><text x="541.0" y="1134" text-anchor="middle">ExitPlanMode</text></g>
-<rect x="110" y="1260" width="330" height="87" rx="5" class="node"/>
-<text x="125" y="1280" class="nt">Move ticket to its in-work status</text>
-<text x="125" y="1296" class="ns">First step after approval. Story, Task: In</text>
-<text x="125" y="1310" class="ns">Development. Bug: In Progress. Read from the</text>
-<text x="125" y="1324" class="ns">workflow.</text>
+<g class="chip own"><rect x="490" y="1119" width="95" height="22" rx="11"/><text x="537.5" y="1134" text-anchor="middle">flow-config</text></g>
+<g class="chip tool"><rect x="593" y="1119" width="189" height="22" rx="11"/><text x="687.5" y="1134" text-anchor="middle">flowconfig.py get sizeCap</text></g>
+<text x="490" y="1157" class="note">Only asks: leave as is always works. A split adds a Parts table to the</text>
+<text x="490" y="1171" class="note">plan.</text>
+<rect x="110" y="1260" width="330" height="101" rx="5" class="node"/>
+<text x="125" y="1280" class="nt">Plan approval</text>
+<text x="125" y="1296" class="ns">ExitPlanMode. The third planned stop, after repo and</text>
+<text x="125" y="1310" class="ns">version (app repos are also asked about trackers</text>
+<text x="125" y="1324" class="ns">while planning). Everything after it runs without</text>
+<text x="125" y="1338" class="ns">questions.</text>
+<path d="M418 1301 l9 9 l-9 9 l-9 -9 z" class="gu"/>
 <line x1="442" y1="1282" x2="486" y2="1282" class="dash"/>
-<g class="chip tool"><rect x="490" y="1264" width="216" height="22" rx="11"/><text x="598.0" y="1279" text-anchor="middle">Jira listJiraIssueTransitions</text></g>
-<g class="chip tool"><rect x="714" y="1264" width="182" height="22" rx="11"/><text x="805.0" y="1279" text-anchor="middle">Jira transitionJiraIssue</text></g>
-<text x="490" y="1302" class="note">Prints one line: moved, or not moved and why. A failed move is</text>
-<text x="490" y="1316" class="note">reported, not a stop. App client then switches to auto mode.</text>
-<rect x="110" y="1391" width="330" height="59" rx="5" class="node"/>
-<text x="125" y="1411" class="nt">Slot or worktree by repo profile</text>
-<text x="125" y="1427" class="ns">Branch &lt;prefix&gt;/&lt;type&gt;/&lt;KEY&gt;.</text>
-<path d="M418 1411 l9 9 l-9 9 l-9 -9 z" class="ga"/>
-<line x1="275" y1="1450" x2="275" y2="1464" class="ln"/>
-<line x1="275" y1="1464" x2="721" y2="1464" class="ln"/>
-<line x1="308" y1="1464" x2="308" y2="1476" class="ln" marker-end="url(#ar)"/>
-<rect x="110" y="1478" width="397" height="90" rx="6" class="opt"/>
-<text x="122" y="1496" class="nt">App repo: slot pool</text>
-<text x="122" y="1512" class="ns">Free slot of a to d (4 for BlibliIOSApp).</text>
-<text x="122" y="1526" class="ns">Own DerivedData, simulator and packages:</text>
-<text x="122" y="1540" class="ns">warm, so the build is incremental.</text>
-<text x="122" y="1554" class="ns">Packages download when changed, retried once, never asked.</text>
-<line x1="308" y1="1568" x2="308" y2="1582" class="ln"/>
-<line x1="721" y1="1464" x2="721" y2="1476" class="ln" marker-end="url(#ar)"/>
-<rect x="523" y="1478" width="397" height="90" rx="6" class="opt"/>
-<text x="535" y="1496" class="nt">Package repo: worktree</text>
-<text x="535" y="1512" class="ns">One plain worktree per ticket.</text>
-<text x="535" y="1526" class="ns">No simulator, no login, no click tests.</text>
-<text x="535" y="1540" class="ns">Removed on release.</text>
-<line x1="721" y1="1568" x2="721" y2="1582" class="ln"/>
-<line x1="275" y1="1582" x2="721" y2="1582" class="ln"/>
-<rect x="110" y="1612" width="330" height="73" rx="5" class="node"/>
-<text x="125" y="1632" class="nt">Save plan, arm the gate</text>
-<text x="125" y="1648" class="ns">mark-active. From here commit, push and PR create</text>
-<text x="125" y="1662" class="ns">are denied until verified.</text>
-<line x1="442" y1="1634" x2="486" y2="1634" class="dash"/>
-<g class="chip own"><rect x="490" y="1616" width="169" height="22" rx="11"/><text x="574.5" y="1631" text-anchor="middle">enrich-plan (Finalize)</text></g>
-<g class="chip hook"><rect x="667" y="1616" width="196" height="22" rx="11"/><text x="765.0" y="1631" text-anchor="middle">ticket_gate.py mark-active</text></g>
-<g class="chip tool"><rect x="490" y="1644" width="176" height="22" rx="11"/><text x="578.0" y="1659" text-anchor="middle">ticket_slots.py acquire</text></g>
-<rect x="110" y="1729" width="330" height="144" rx="5" class="node"/>
-<text x="125" y="1749" class="nt">Implement in a sub-agent</text>
-<text x="125" y="1765" class="ns">One sub-agent writes the change from the saved plan</text>
-<text x="125" y="1779" class="ns">and returns a short report. It never commits, pushes</text>
-<text x="125" y="1793" class="ns">or asks. The approved plan wins over any draft.</text>
-<line x1="442" y1="1751" x2="486" y2="1751" class="dash"/>
-<g class="chip ag"><rect x="490" y="1733" width="196" height="22" rx="11"/><text x="588.0" y="1748" text-anchor="middle">sub-agent: general-purpose</text></g>
-<g class="chip team"><rect x="694" y="1733" width="209" height="22" rx="11"/><text x="798.5" y="1748" text-anchor="middle">mobileapps-ios:swift-codegen</text></g>
-<g class="chip team"><rect x="490" y="1761" width="229" height="22" rx="11"/><text x="604.5" y="1776" text-anchor="middle">mobileapps-ios:swiftui-code-gen</text></g>
-<g class="chip team"><rect x="490" y="1789" width="236" height="22" rx="11"/><text x="608.0" y="1804" text-anchor="middle">mobileapps-ios:swiftui-architect</text></g>
-<g class="chip team"><rect x="734" y="1789" width="169" height="22" rx="11"/><text x="818.5" y="1804" text-anchor="middle">mobileapps-ios:add-api</text></g>
-<g class="chip team"><rect x="490" y="1817" width="142" height="22" rx="11"/><text x="561.0" y="1832" text-anchor="middle">mobileapps-ios:tdd</text></g>
-<g class="chip team"><rect x="640" y="1817" width="263" height="22" rx="11"/><text x="771.5" y="1832" text-anchor="middle">mobileapps-ios:ios-analytics-tracker</text></g>
-<g class="chip team"><rect x="490" y="1845" width="249" height="22" rx="11"/><text x="614.5" y="1860" text-anchor="middle">mobileapps-foundation:localization</text></g>
-<rect x="110" y="1917" width="330" height="148" rx="5" class="node"/>
-<text x="125" y="1937" class="nt">Audit the changes</text>
-<text x="125" y="1953" class="ns">Audit, review, /code-review and security-review</text>
-<text x="125" y="1967" class="ns">loops. Fixes must-fix and should-fix, at most 2</text>
-<text x="125" y="1981" class="ns">rounds. The last loop records the security result</text>
-<text x="125" y="1995" class="ns">for the gate.</text>
-<circle cx="110" cy="1917" r="8" class="bl"/><text x="110" y="1921" text-anchor="middle" class="blt">!</text>
-<line x1="442" y1="1939" x2="486" y2="1939" class="dash"/>
-<g class="chip own"><rect x="490" y="1921" width="109" height="22" rx="11"/><text x="544.5" y="1936" text-anchor="middle">audit-changes</text></g>
-<g class="chip pt"><rect x="607" y="1921" width="176" height="22" rx="11"/><text x="695.0" y="1936" text-anchor="middle">ponytail:ponytail-audit</text></g>
-<g class="chip pt"><rect x="490" y="1949" width="182" height="22" rx="11"/><text x="581.0" y="1964" text-anchor="middle">ponytail:ponytail-review</text></g>
-<g class="chip tool"><rect x="680" y="1949" width="102" height="22" rx="11"/><text x="731.0" y="1964" text-anchor="middle">/code-review</text></g>
-<g class="chip team"><rect x="490" y="1977" width="229" height="22" rx="11"/><text x="604.5" y="1992" text-anchor="middle">security-review:security-review</text></g>
-<g class="chip hook"><rect x="490" y="2005" width="209" height="22" rx="11"/><text x="594.5" y="2020" text-anchor="middle">ticket_gate.py record-review</text></g>
-<g class="chip ag"><rect x="707" y="2005" width="209" height="22" rx="11"/><text x="811.5" y="2020" text-anchor="middle">ecc:code-reviewer (fallback)</text></g>
-<text x="490" y="2043" class="note">Blocker, major, or High and Critical security findings after round 2</text>
-<text x="490" y="2057" class="note">stop and ask. mark-verified refuses without a clean record.</text>
-<rect x="110" y="2109" width="330" height="116" rx="5" class="node"/>
-<text x="125" y="2129" class="nt">Verify the ticket in a sub-agent</text>
-<text x="125" y="2145" class="ns">A sub-agent runs it and returns the result table.</text>
-<text x="125" y="2159" class="ns">Packages are re-checked first. Never marks a check</text>
-<text x="125" y="2173" class="ns">passed that did not run. Stops after 2 failed fix</text>
-<text x="125" y="2187" class="ns">rounds.</text>
-<path d="M418 2158 l9 9 l-9 9 l-9 -9 z" class="ga"/>
-<circle cx="110" cy="2109" r="8" class="bl"/><text x="110" y="2113" text-anchor="middle" class="blt">!</text>
-<line x1="442" y1="2131" x2="486" y2="2131" class="dash"/>
-<g class="chip own"><rect x="490" y="2113" width="109" height="22" rx="11"/><text x="544.5" y="2128" text-anchor="middle">verify-ticket</text></g>
-<g class="chip ag"><rect x="607" y="2113" width="196" height="22" rx="11"/><text x="705.0" y="2128" text-anchor="middle">sub-agent: general-purpose</text></g>
-<g class="chip team"><rect x="490" y="2141" width="182" height="22" rx="11"/><text x="581.0" y="2156" text-anchor="middle">mobileapps-ios:run-tests</text></g>
-<g class="chip tool"><rect x="680" y="2141" width="182" height="22" rx="11"/><text x="771.0" y="2156" text-anchor="middle">ticket_slots.py packages</text></g>
-<g class="chip tool"><rect x="490" y="2169" width="202" height="22" rx="11"/><text x="591.0" y="2184" text-anchor="middle">module_gate.py, lint_new.py</text></g>
-<g class="chip tool"><rect x="700" y="2169" width="162" height="22" rx="11"/><text x="781.0" y="2184" text-anchor="middle">xcodebuild, swiftlint</text></g>
-<g class="chip hookok"><rect x="490" y="2197" width="209" height="22" rx="11"/><text x="594.5" y="2212" text-anchor="middle">ticket_gate.py mark-verified</text></g>
-<line x1="275" y1="2225" x2="275" y2="2239" class="ln"/>
-<line x1="205" y1="2239" x2="823" y2="2239" class="ln"/>
-<line x1="205" y1="2239" x2="205" y2="2251" class="ln" marker-end="url(#ar)"/>
-<rect x="110" y="2253" width="190" height="76" rx="6" class="opt"/>
-<text x="122" y="2271" class="nt">App repo</text>
-<text x="122" y="2287" class="ns">lint, build-for-testing, unit tests,</text>
-<text x="122" y="2301" class="ns">UI tests named in the plan,</text>
-<text x="122" y="2315" class="ns">click, design, wording (app client).</text>
-<line x1="205" y1="2329" x2="205" y2="2343" class="ln"/>
-<line x1="411" y1="2239" x2="411" y2="2251" class="ln" marker-end="url(#ar)"/>
-<rect x="316" y="2253" width="190" height="76" rx="6" class="opt"/>
-<text x="328" y="2271" class="nt">Package repo</text>
-<text x="328" y="2287" class="ns">xcodebuild build and test,</text>
-<text x="328" y="2301" class="ns">then lint, then audit.</text>
-<text x="328" y="2315" class="ns">No login, no click tests.</text>
-<line x1="411" y1="2329" x2="411" y2="2343" class="ln"/>
-<line x1="617" y1="2239" x2="617" y2="2251" class="ln" marker-end="url(#ar)"/>
-<rect x="522" y="2253" width="190" height="76" rx="6" class="optb"/>
-<text x="534" y="2271" class="nt">Nothing buildable</text>
-<text x="534" y="2287" class="ns">Lint, parse, API diff,</text>
-<text x="534" y="2301" class="ns">grep consumers. Gate waits</text>
-<text x="534" y="2315" class="ns">for an override reason.</text>
-<line x1="617" y1="2329" x2="617" y2="2343" class="ln"/>
-<line x1="823" y1="2239" x2="823" y2="2251" class="ln" marker-end="url(#ar)"/>
-<rect x="728" y="2253" width="190" height="76" rx="6" class="optb"/>
-<text x="740" y="2271" class="nt">Tests do not compile</text>
-<text x="740" y="2287" class="ns">A failed check, never</text>
-<text x="740" y="2301" class="ns">skipped. Gate waits for an</text>
-<text x="740" y="2315" class="ns">override: tests-unverified.</text>
-<line x1="823" y1="2329" x2="823" y2="2343" class="ln"/>
-<line x1="205" y1="2343" x2="823" y2="2343" class="ln"/>
-<rect x="110" y="2373" width="330" height="87" rx="5" class="node"/>
-<text x="125" y="2393" class="nt">Optional: test the SDK inside the app</text>
-<text x="125" y="2409" class="ns">SDK repos only. Compile errors are reported, never</text>
-<text x="125" y="2423" class="ns">fixed app-side. Branch inject/&lt;SDK&gt;-&lt;KEY&gt; is never</text>
-<text x="125" y="2437" class="ns">pushed.</text>
-<path d="M418 2407 l9 9 l-9 9 l-9 -9 z" class="gu"/>
-<line x1="442" y1="2395" x2="486" y2="2395" class="dash"/>
-<g class="chip own"><rect x="490" y="2377" width="122" height="22" rx="11"/><text x="551.0" y="2392" text-anchor="middle">sdk-inject-test</text></g>
-<text x="490" y="2415" class="note">(a) warm BlibliIOSApp slot on develop, or (b) the dev tests with</text>
-<text x="490" y="2429" class="note">printed steps.</text>
-<rect x="110" y="2504" width="330" height="87" rx="5" class="node"/>
-<text x="125" y="2524" class="nt">Open the draft PR</text>
-<text x="125" y="2540" class="ns">Draft only, enforced by the gate. Bug fixes need the</text>
-<text x="125" y="2554" class="ns">root cause section. build-unverified or tests-</text>
-<text x="125" y="2568" class="ns">unverified label if overridden.</text>
-<line x1="442" y1="2526" x2="486" y2="2526" class="dash"/>
-<g class="chip team"><rect x="490" y="2508" width="229" height="22" rx="11"/><text x="604.5" y="2523" text-anchor="middle">mobileapps-foundation:create-pr</text></g>
-<g class="chip tool"><rect x="727" y="2508" width="35" height="22" rx="11"/><text x="744.5" y="2523" text-anchor="middle">gh</text></g>
-<text x="490" y="2546" class="note">Edit after verify denies the gate again.</text>
-<rect x="110" y="2635" width="330" height="73" rx="5" class="node"/>
-<text x="125" y="2655" class="nt">Jira evidence comment</text>
-<text x="125" y="2671" class="ns">PR URL, screenshots, screen recording or needs</text>
-<text x="125" y="2685" class="ns">manual run list.</text>
-<line x1="442" y1="2657" x2="486" y2="2657" class="dash"/>
-<g class="chip tool"><rect x="490" y="2639" width="249" height="22" rx="11"/><text x="614.5" y="2654" text-anchor="middle">Jira MCP addOrEditJiraIssueComment</text></g>
-<rect x="110" y="2752" width="330" height="87" rx="5" class="node"/>
-<text x="125" y="2772" class="nt">Optional: Confluence page (--doc)</text>
-<text x="125" y="2788" class="ns">Context, plan and test cases for QA. Shows the full</text>
-<text x="125" y="2802" class="ns">draft, publishes only after a yes, then links it on</text>
-<text x="125" y="2816" class="ns">the ticket.</text>
-<path d="M418 2786 l9 9 l-9 9 l-9 -9 z" class="gu"/>
-<line x1="442" y1="2774" x2="486" y2="2774" class="dash"/>
-<g class="chip own"><rect x="490" y="2756" width="95" height="22" rx="11"/><text x="537.5" y="2771" text-anchor="middle">publish-doc</text></g>
-<g class="chip team"><rect x="593" y="2756" width="290" height="22" rx="11"/><text x="738.0" y="2771" text-anchor="middle">mobileapps-foundation:jira-doc-generator</text></g>
-<g class="chip tool"><rect x="490" y="2784" width="109" height="22" rx="11"/><text x="544.5" y="2799" text-anchor="middle">Atlassian MCP</text></g>
-<rect x="110" y="2883" width="330" height="73" rx="5" class="node"/>
-<text x="125" y="2903" class="nt">Release and clear</text>
-<text x="125" y="2919" class="ns">Slot or worktree released, gate cleared. Never mark</text>
-<text x="125" y="2933" class="ns">ready, never merge.</text>
-<line x1="442" y1="2905" x2="486" y2="2905" class="dash"/>
-<g class="chip hook0"><rect x="490" y="2887" width="156" height="22" rx="11"/><text x="568.0" y="2902" text-anchor="middle">ticket_gate.py clear</text></g>
-<g class="chip tool"><rect x="654" y="2887" width="176" height="22" rx="11"/><text x="742.0" y="2902" text-anchor="middle">ticket_slots.py release</text></g>
-<rect x="110" y="3000" width="330" height="87" rx="5" class="node"/>
-<text x="125" y="3020" class="nt">Watch the PR in the background</text>
-<text x="125" y="3036" class="ns">Shell script polls gh and jq at no model cost. Wakes</text>
-<text x="125" y="3050" class="ns">on comments, CI failure, conflicts, ready, merged or</text>
-<text x="125" y="3064" class="ns">closed.</text>
-<line x1="442" y1="3022" x2="486" y2="3022" class="dash"/>
-<g class="chip own"><rect x="490" y="3004" width="75" height="22" rx="11"/><text x="527.5" y="3019" text-anchor="middle">pr-watch</text></g>
-<g class="chip tool"><rect x="573" y="3004" width="95" height="22" rx="11"/><text x="620.5" y="3019" text-anchor="middle">pr_watch.sh</text></g>
-<g class="chip own"><rect x="676" y="3004" width="135" height="22" rx="11"/><text x="743.5" y="3019" text-anchor="middle">reply-pr-comments</text></g>
-<text x="490" y="3042" class="note">Never merges, never marks ready. Gives up after 8 hours.</text>
-<rect x="110" y="3131" width="330" height="87" rx="5" class="node"/>
-<text x="125" y="3151" class="nt">After the merge: wrap-up</text>
-<text x="125" y="3167" class="ns">Bug to Code Review, other types to Dev Testing.</text>
-<text x="125" y="3181" class="ns">Clears the gate, releases the slot (leftover changes</text>
-<text x="125" y="3195" class="ns">cleared after a saved patch), archives the plan.</text>
-<line x1="442" y1="3153" x2="486" y2="3153" class="dash"/>
-<g class="chip own"><rect x="490" y="3135" width="68" height="22" rx="11"/><text x="524.0" y="3150" text-anchor="middle">wrap-up</text></g>
-<g class="chip tool"><rect x="566" y="3135" width="276" height="22" rx="11"/><text x="704.0" y="3150" text-anchor="middle">ticket_slots.py release --dirty-action</text></g>
-<g class="chip tool"><rect x="490" y="3163" width="182" height="22" rx="11"/><text x="581.0" y="3178" text-anchor="middle">Jira transitionJiraIssue</text></g>
-<rect x="110" y="3262" width="330" height="73" rx="5" class="node"/>
-<text x="125" y="3282" class="nt">Done: final report</text>
-<text x="125" y="3298" class="ns">PR URL, result table, needs manual run items,</text>
-<text x="125" y="3312" class="ns">assumptions.</text>
-<g class="chip own"><rect x="110" y="3375" width="22" height="12" rx="6"/></g>
-<text x="138" y="3385" class="lg">ticket-to-PR skill</text>
-<g class="chip sp"><rect x="252" y="3375" width="22" height="12" rx="6"/></g>
-<text x="280" y="3385" class="lg">superpowers</text>
-<g class="chip pt"><rect x="355" y="3375" width="22" height="12" rx="6"/></g>
-<text x="383" y="3385" class="lg">ponytail</text>
-<g class="chip team"><rect x="441" y="3375" width="22" height="12" rx="6"/></g>
-<text x="469" y="3385" class="lg">team skill</text>
-<g class="chip ag"><rect x="539" y="3375" width="22" height="12" rx="6"/></g>
-<text x="567" y="3385" class="lg">subagent</text>
-<g class="chip tool"><rect x="625" y="3375" width="22" height="12" rx="6"/></g>
-<text x="653" y="3385" class="lg">tool or command</text>
-<g class="chip hook"><rect x="751" y="3375" width="22" height="12" rx="6"/></g>
-<text x="779" y="3385" class="lg">hook event</text>
-<path d="M118 3395 l6 6 l-6 6 l-6 -6 z" class="gu"/>
-<text x="130" y="3405" class="lg">gate, you decide</text>
-<path d="M242 3395 l6 6 l-6 6 l-6 -6 z" class="ga"/>
-<text x="254" y="3405" class="lg">gate, auto</text>
-<circle cx="336" cy="3401" r="6" class="bl"/><text x="336" y="3404" text-anchor="middle" class="blt" style="font-size:9px">!</text>
-<text x="348" y="3405" class="lg">can stop and ask</text>
+<g class="chip tool"><rect x="490" y="1264" width="102" height="22" rx="11"/><text x="541.0" y="1279" text-anchor="middle">ExitPlanMode</text></g>
+<rect x="110" y="1405" width="330" height="87" rx="5" class="node"/>
+<text x="125" y="1425" class="nt">Move ticket to its in-work status</text>
+<text x="125" y="1441" class="ns">First step after approval. Story, Task: In</text>
+<text x="125" y="1455" class="ns">Development. Bug: In Progress. Read from the</text>
+<text x="125" y="1469" class="ns">workflow.</text>
+<line x1="442" y1="1427" x2="486" y2="1427" class="dash"/>
+<g class="chip tool"><rect x="490" y="1409" width="216" height="22" rx="11"/><text x="598.0" y="1424" text-anchor="middle">Jira listJiraIssueTransitions</text></g>
+<g class="chip tool"><rect x="714" y="1409" width="182" height="22" rx="11"/><text x="805.0" y="1424" text-anchor="middle">Jira transitionJiraIssue</text></g>
+<text x="490" y="1447" class="note">Prints one line: moved, or not moved and why. A failed move is</text>
+<text x="490" y="1461" class="note">reported, not a stop. App client then switches to auto mode.</text>
+<rect x="110" y="1536" width="330" height="59" rx="5" class="node"/>
+<text x="125" y="1556" class="nt">Slot or worktree by repo profile</text>
+<text x="125" y="1572" class="ns">Branch &lt;prefix&gt;/&lt;type&gt;/&lt;KEY&gt;.</text>
+<path d="M418 1556 l9 9 l-9 9 l-9 -9 z" class="ga"/>
+<line x1="275" y1="1595" x2="275" y2="1609" class="ln"/>
+<line x1="275" y1="1609" x2="721" y2="1609" class="ln"/>
+<line x1="308" y1="1609" x2="308" y2="1621" class="ln" marker-end="url(#ar)"/>
+<rect x="110" y="1623" width="397" height="90" rx="6" class="opt"/>
+<text x="122" y="1641" class="nt">App repo: slot pool</text>
+<text x="122" y="1657" class="ns">Free slot of a to d (4 for BlibliIOSApp).</text>
+<text x="122" y="1671" class="ns">Own DerivedData, simulator and packages:</text>
+<text x="122" y="1685" class="ns">warm, so the build is incremental.</text>
+<text x="122" y="1699" class="ns">Packages download when changed, retried once, never asked.</text>
+<line x1="308" y1="1713" x2="308" y2="1727" class="ln"/>
+<line x1="721" y1="1609" x2="721" y2="1621" class="ln" marker-end="url(#ar)"/>
+<rect x="523" y="1623" width="397" height="90" rx="6" class="opt"/>
+<text x="535" y="1641" class="nt">Package repo: worktree</text>
+<text x="535" y="1657" class="ns">One plain worktree per ticket.</text>
+<text x="535" y="1671" class="ns">No simulator, no login, no click tests.</text>
+<text x="535" y="1685" class="ns">Removed on release.</text>
+<line x1="721" y1="1713" x2="721" y2="1727" class="ln"/>
+<line x1="275" y1="1727" x2="721" y2="1727" class="ln"/>
+<rect x="110" y="1757" width="330" height="73" rx="5" class="node"/>
+<text x="125" y="1777" class="nt">Save plan, arm the gate</text>
+<text x="125" y="1793" class="ns">mark-active. From here commit, push and PR create</text>
+<text x="125" y="1807" class="ns">are denied until verified.</text>
+<line x1="442" y1="1779" x2="486" y2="1779" class="dash"/>
+<g class="chip own"><rect x="490" y="1761" width="169" height="22" rx="11"/><text x="574.5" y="1776" text-anchor="middle">enrich-plan (Finalize)</text></g>
+<g class="chip hook"><rect x="667" y="1761" width="196" height="22" rx="11"/><text x="765.0" y="1776" text-anchor="middle">ticket_gate.py mark-active</text></g>
+<g class="chip tool"><rect x="490" y="1789" width="176" height="22" rx="11"/><text x="578.0" y="1804" text-anchor="middle">ticket_slots.py acquire</text></g>
+<rect x="110" y="1874" width="330" height="144" rx="5" class="node"/>
+<text x="125" y="1894" class="nt">Implement in a sub-agent</text>
+<text x="125" y="1910" class="ns">One sub-agent writes the change from the saved plan</text>
+<text x="125" y="1924" class="ns">and returns a short report. It never commits, pushes</text>
+<text x="125" y="1938" class="ns">or asks. The approved plan wins over any draft.</text>
+<line x1="442" y1="1896" x2="486" y2="1896" class="dash"/>
+<g class="chip ag"><rect x="490" y="1878" width="196" height="22" rx="11"/><text x="588.0" y="1893" text-anchor="middle">sub-agent: general-purpose</text></g>
+<g class="chip team"><rect x="694" y="1878" width="209" height="22" rx="11"/><text x="798.5" y="1893" text-anchor="middle">mobileapps-ios:swift-codegen</text></g>
+<g class="chip team"><rect x="490" y="1906" width="229" height="22" rx="11"/><text x="604.5" y="1921" text-anchor="middle">mobileapps-ios:swiftui-code-gen</text></g>
+<g class="chip team"><rect x="490" y="1934" width="236" height="22" rx="11"/><text x="608.0" y="1949" text-anchor="middle">mobileapps-ios:swiftui-architect</text></g>
+<g class="chip team"><rect x="734" y="1934" width="169" height="22" rx="11"/><text x="818.5" y="1949" text-anchor="middle">mobileapps-ios:add-api</text></g>
+<g class="chip team"><rect x="490" y="1962" width="142" height="22" rx="11"/><text x="561.0" y="1977" text-anchor="middle">mobileapps-ios:tdd</text></g>
+<g class="chip team"><rect x="640" y="1962" width="263" height="22" rx="11"/><text x="771.5" y="1977" text-anchor="middle">mobileapps-ios:ios-analytics-tracker</text></g>
+<g class="chip team"><rect x="490" y="1990" width="249" height="22" rx="11"/><text x="614.5" y="2005" text-anchor="middle">mobileapps-foundation:localization</text></g>
+<rect x="110" y="2062" width="330" height="148" rx="5" class="node"/>
+<text x="125" y="2082" class="nt">Audit the changes</text>
+<text x="125" y="2098" class="ns">Audit, review, /code-review and security-review</text>
+<text x="125" y="2112" class="ns">loops. Fixes must-fix and should-fix, at most 2</text>
+<text x="125" y="2126" class="ns">rounds. The last loop records the security result</text>
+<text x="125" y="2140" class="ns">for the gate.</text>
+<circle cx="110" cy="2062" r="8" class="bl"/><text x="110" y="2066" text-anchor="middle" class="blt">!</text>
+<line x1="442" y1="2084" x2="486" y2="2084" class="dash"/>
+<g class="chip own"><rect x="490" y="2066" width="109" height="22" rx="11"/><text x="544.5" y="2081" text-anchor="middle">audit-changes</text></g>
+<g class="chip pt"><rect x="607" y="2066" width="176" height="22" rx="11"/><text x="695.0" y="2081" text-anchor="middle">ponytail:ponytail-audit</text></g>
+<g class="chip pt"><rect x="490" y="2094" width="182" height="22" rx="11"/><text x="581.0" y="2109" text-anchor="middle">ponytail:ponytail-review</text></g>
+<g class="chip tool"><rect x="680" y="2094" width="102" height="22" rx="11"/><text x="731.0" y="2109" text-anchor="middle">/code-review</text></g>
+<g class="chip team"><rect x="490" y="2122" width="229" height="22" rx="11"/><text x="604.5" y="2137" text-anchor="middle">security-review:security-review</text></g>
+<g class="chip hook"><rect x="490" y="2150" width="209" height="22" rx="11"/><text x="594.5" y="2165" text-anchor="middle">ticket_gate.py record-review</text></g>
+<g class="chip ag"><rect x="707" y="2150" width="209" height="22" rx="11"/><text x="811.5" y="2165" text-anchor="middle">ecc:code-reviewer (fallback)</text></g>
+<text x="490" y="2188" class="note">Blocker, major, or High and Critical security findings after round 2</text>
+<text x="490" y="2202" class="note">stop and ask. mark-verified refuses without a clean record.</text>
+<rect x="110" y="2254" width="330" height="116" rx="5" class="node"/>
+<text x="125" y="2274" class="nt">Verify the ticket in a sub-agent</text>
+<text x="125" y="2290" class="ns">A sub-agent runs it and returns the result table.</text>
+<text x="125" y="2304" class="ns">Packages are re-checked first. Never marks a check</text>
+<text x="125" y="2318" class="ns">passed that did not run. Stops after 2 failed fix</text>
+<text x="125" y="2332" class="ns">rounds.</text>
+<path d="M418 2303 l9 9 l-9 9 l-9 -9 z" class="ga"/>
+<circle cx="110" cy="2254" r="8" class="bl"/><text x="110" y="2258" text-anchor="middle" class="blt">!</text>
+<line x1="442" y1="2276" x2="486" y2="2276" class="dash"/>
+<g class="chip own"><rect x="490" y="2258" width="109" height="22" rx="11"/><text x="544.5" y="2273" text-anchor="middle">verify-ticket</text></g>
+<g class="chip ag"><rect x="607" y="2258" width="196" height="22" rx="11"/><text x="705.0" y="2273" text-anchor="middle">sub-agent: general-purpose</text></g>
+<g class="chip team"><rect x="490" y="2286" width="182" height="22" rx="11"/><text x="581.0" y="2301" text-anchor="middle">mobileapps-ios:run-tests</text></g>
+<g class="chip tool"><rect x="680" y="2286" width="182" height="22" rx="11"/><text x="771.0" y="2301" text-anchor="middle">ticket_slots.py packages</text></g>
+<g class="chip tool"><rect x="490" y="2314" width="202" height="22" rx="11"/><text x="591.0" y="2329" text-anchor="middle">module_gate.py, lint_new.py</text></g>
+<g class="chip tool"><rect x="700" y="2314" width="162" height="22" rx="11"/><text x="781.0" y="2329" text-anchor="middle">xcodebuild, swiftlint</text></g>
+<g class="chip hookok"><rect x="490" y="2342" width="209" height="22" rx="11"/><text x="594.5" y="2357" text-anchor="middle">ticket_gate.py mark-verified</text></g>
+<line x1="275" y1="2370" x2="275" y2="2384" class="ln"/>
+<line x1="205" y1="2384" x2="823" y2="2384" class="ln"/>
+<line x1="205" y1="2384" x2="205" y2="2396" class="ln" marker-end="url(#ar)"/>
+<rect x="110" y="2398" width="190" height="76" rx="6" class="opt"/>
+<text x="122" y="2416" class="nt">App repo</text>
+<text x="122" y="2432" class="ns">lint, build-for-testing, unit tests,</text>
+<text x="122" y="2446" class="ns">UI tests named in the plan,</text>
+<text x="122" y="2460" class="ns">click, design, wording (app client).</text>
+<line x1="205" y1="2474" x2="205" y2="2488" class="ln"/>
+<line x1="411" y1="2384" x2="411" y2="2396" class="ln" marker-end="url(#ar)"/>
+<rect x="316" y="2398" width="190" height="76" rx="6" class="opt"/>
+<text x="328" y="2416" class="nt">Package repo</text>
+<text x="328" y="2432" class="ns">xcodebuild build and test,</text>
+<text x="328" y="2446" class="ns">then lint, then audit.</text>
+<text x="328" y="2460" class="ns">No login, no click tests.</text>
+<line x1="411" y1="2474" x2="411" y2="2488" class="ln"/>
+<line x1="617" y1="2384" x2="617" y2="2396" class="ln" marker-end="url(#ar)"/>
+<rect x="522" y="2398" width="190" height="76" rx="6" class="optb"/>
+<text x="534" y="2416" class="nt">Nothing buildable</text>
+<text x="534" y="2432" class="ns">Lint, parse, API diff,</text>
+<text x="534" y="2446" class="ns">grep consumers. Gate waits</text>
+<text x="534" y="2460" class="ns">for an override reason.</text>
+<line x1="617" y1="2474" x2="617" y2="2488" class="ln"/>
+<line x1="823" y1="2384" x2="823" y2="2396" class="ln" marker-end="url(#ar)"/>
+<rect x="728" y="2398" width="190" height="76" rx="6" class="optb"/>
+<text x="740" y="2416" class="nt">Tests do not compile</text>
+<text x="740" y="2432" class="ns">A failed check, never</text>
+<text x="740" y="2446" class="ns">skipped. Gate waits for an</text>
+<text x="740" y="2460" class="ns">override: tests-unverified.</text>
+<line x1="823" y1="2474" x2="823" y2="2488" class="ln"/>
+<line x1="205" y1="2488" x2="823" y2="2488" class="ln"/>
+<rect x="110" y="2518" width="330" height="101" rx="5" class="node"/>
+<text x="125" y="2538" class="nt">Size check 2: the real diff</text>
+<text x="125" y="2554" class="ns">Counted before the PR, while the slot is held. Over</text>
+<text x="125" y="2568" class="ns">the cap: the same card. Split code is saved as</text>
+<text x="125" y="2582" class="ns">patches; subtasks get the code moved to the first</text>
+<text x="125" y="2596" class="ns">subtask, then audit and verify run again.</text>
+<path d="M418 2559 l9 9 l-9 9 l-9 -9 z" class="gu"/>
+<line x1="442" y1="2540" x2="486" y2="2540" class="dash"/>
+<g class="chip tool"><rect x="490" y="2522" width="102" height="22" rx="11"/><text x="541.0" y="2537" text-anchor="middle">diff_size.py</text></g>
+<g class="chip tool"><rect x="600" y="2522" width="162" height="22" rx="11"/><text x="681.0" y="2537" text-anchor="middle">ticket_slots.py rekey</text></g>
+<g class="chip tool"><rect x="490" y="2550" width="156" height="22" rx="11"/><text x="568.0" y="2565" text-anchor="middle">Jira createJiraIssue</text></g>
+<text x="490" y="2588" class="note">Every PR has its own subtask. The parent ticket is never moved.</text>
+<rect x="110" y="2663" width="330" height="87" rx="5" class="node"/>
+<text x="125" y="2683" class="nt">Optional: test the SDK inside the app</text>
+<text x="125" y="2699" class="ns">SDK repos only. Compile errors are reported, never</text>
+<text x="125" y="2713" class="ns">fixed app-side. Branch inject/&lt;SDK&gt;-&lt;KEY&gt; is never</text>
+<text x="125" y="2727" class="ns">pushed.</text>
+<path d="M418 2697 l9 9 l-9 9 l-9 -9 z" class="gu"/>
+<line x1="442" y1="2685" x2="486" y2="2685" class="dash"/>
+<g class="chip own"><rect x="490" y="2667" width="122" height="22" rx="11"/><text x="551.0" y="2682" text-anchor="middle">sdk-inject-test</text></g>
+<text x="490" y="2705" class="note">(a) warm BlibliIOSApp slot on develop, or (b) the dev tests with</text>
+<text x="490" y="2719" class="note">printed steps.</text>
+<rect x="110" y="2794" width="330" height="87" rx="5" class="node"/>
+<text x="125" y="2814" class="nt">Open the draft PR</text>
+<text x="125" y="2830" class="ns">Draft only, enforced by the gate. Bug fixes need the</text>
+<text x="125" y="2844" class="ns">root cause section. build-unverified or tests-</text>
+<text x="125" y="2858" class="ns">unverified label if overridden.</text>
+<line x1="442" y1="2816" x2="486" y2="2816" class="dash"/>
+<g class="chip team"><rect x="490" y="2798" width="229" height="22" rx="11"/><text x="604.5" y="2813" text-anchor="middle">mobileapps-foundation:create-pr</text></g>
+<g class="chip tool"><rect x="727" y="2798" width="35" height="22" rx="11"/><text x="744.5" y="2813" text-anchor="middle">gh</text></g>
+<text x="490" y="2836" class="note">Edit after verify denies the gate again.</text>
+<rect x="110" y="2925" width="330" height="73" rx="5" class="node"/>
+<text x="125" y="2945" class="nt">Jira evidence comment</text>
+<text x="125" y="2961" class="ns">PR URL, screenshots, screen recording or needs</text>
+<text x="125" y="2975" class="ns">manual run list.</text>
+<line x1="442" y1="2947" x2="486" y2="2947" class="dash"/>
+<g class="chip tool"><rect x="490" y="2929" width="249" height="22" rx="11"/><text x="614.5" y="2944" text-anchor="middle">Jira MCP addOrEditJiraIssueComment</text></g>
+<rect x="110" y="3042" width="330" height="87" rx="5" class="node"/>
+<text x="125" y="3062" class="nt">Optional: Confluence page (--doc)</text>
+<text x="125" y="3078" class="ns">Context, plan and test cases for QA. Shows the full</text>
+<text x="125" y="3092" class="ns">draft, publishes only after a yes, then links it on</text>
+<text x="125" y="3106" class="ns">the ticket.</text>
+<path d="M418 3076 l9 9 l-9 9 l-9 -9 z" class="gu"/>
+<line x1="442" y1="3064" x2="486" y2="3064" class="dash"/>
+<g class="chip own"><rect x="490" y="3046" width="95" height="22" rx="11"/><text x="537.5" y="3061" text-anchor="middle">publish-doc</text></g>
+<g class="chip team"><rect x="593" y="3046" width="290" height="22" rx="11"/><text x="738.0" y="3061" text-anchor="middle">mobileapps-foundation:jira-doc-generator</text></g>
+<g class="chip tool"><rect x="490" y="3074" width="109" height="22" rx="11"/><text x="544.5" y="3089" text-anchor="middle">Atlassian MCP</text></g>
+<rect x="110" y="3173" width="330" height="73" rx="5" class="node"/>
+<text x="125" y="3193" class="nt">Release and clear</text>
+<text x="125" y="3209" class="ns">Slot or worktree released, gate cleared. Never mark</text>
+<text x="125" y="3223" class="ns">ready, never merge.</text>
+<line x1="442" y1="3195" x2="486" y2="3195" class="dash"/>
+<g class="chip hook0"><rect x="490" y="3177" width="156" height="22" rx="11"/><text x="568.0" y="3192" text-anchor="middle">ticket_gate.py clear</text></g>
+<g class="chip tool"><rect x="654" y="3177" width="176" height="22" rx="11"/><text x="742.0" y="3192" text-anchor="middle">ticket_slots.py release</text></g>
+<rect x="110" y="3290" width="330" height="87" rx="5" class="node"/>
+<text x="125" y="3310" class="nt">Watch the PR in the background</text>
+<text x="125" y="3326" class="ns">Shell script polls gh and jq at no model cost. Wakes</text>
+<text x="125" y="3340" class="ns">on comments, CI failure, conflicts, ready, merged or</text>
+<text x="125" y="3354" class="ns">closed.</text>
+<line x1="442" y1="3312" x2="486" y2="3312" class="dash"/>
+<g class="chip own"><rect x="490" y="3294" width="75" height="22" rx="11"/><text x="527.5" y="3309" text-anchor="middle">pr-watch</text></g>
+<g class="chip tool"><rect x="573" y="3294" width="95" height="22" rx="11"/><text x="620.5" y="3309" text-anchor="middle">pr_watch.sh</text></g>
+<g class="chip own"><rect x="676" y="3294" width="135" height="22" rx="11"/><text x="743.5" y="3309" text-anchor="middle">reply-pr-comments</text></g>
+<text x="490" y="3332" class="note">Never merges, never marks ready. Fixes run in the warm slot that last</text>
+<text x="490" y="3346" class="note">held the branch.</text>
+<rect x="110" y="3421" width="330" height="115" rx="5" class="node"/>
+<text x="125" y="3441" class="nt">After the merge: wrap-up</text>
+<text x="125" y="3457" class="ns">Bug to Code Review, other types to Dev Testing.</text>
+<text x="125" y="3471" class="ns">Clears the gate, releases the slot (leftover changes</text>
+<text x="125" y="3485" class="ns">cleared after a saved patch), archives the plan. A</text>
+<text x="125" y="3499" class="ns">part that is not the last keeps the ticket status</text>
+<text x="125" y="3513" class="ns">and names (or starts) the next part.</text>
+<line x1="442" y1="3443" x2="486" y2="3443" class="dash"/>
+<g class="chip own"><rect x="490" y="3425" width="68" height="22" rx="11"/><text x="524.0" y="3440" text-anchor="middle">wrap-up</text></g>
+<g class="chip tool"><rect x="566" y="3425" width="276" height="22" rx="11"/><text x="704.0" y="3440" text-anchor="middle">ticket_slots.py release --dirty-action</text></g>
+<g class="chip tool"><rect x="490" y="3453" width="182" height="22" rx="11"/><text x="581.0" y="3468" text-anchor="middle">Jira transitionJiraIssue</text></g>
+<rect x="110" y="3580" width="330" height="73" rx="5" class="node"/>
+<text x="125" y="3600" class="nt">Done: final report</text>
+<text x="125" y="3616" class="ns">PR URL, result table, needs manual run items,</text>
+<text x="125" y="3630" class="ns">assumptions.</text>
+<g class="chip own"><rect x="110" y="3693" width="22" height="12" rx="6"/></g>
+<text x="138" y="3703" class="lg">ticket-to-PR skill</text>
+<g class="chip sp"><rect x="252" y="3693" width="22" height="12" rx="6"/></g>
+<text x="280" y="3703" class="lg">superpowers</text>
+<g class="chip pt"><rect x="355" y="3693" width="22" height="12" rx="6"/></g>
+<text x="383" y="3703" class="lg">ponytail</text>
+<g class="chip team"><rect x="441" y="3693" width="22" height="12" rx="6"/></g>
+<text x="469" y="3703" class="lg">team skill</text>
+<g class="chip ag"><rect x="539" y="3693" width="22" height="12" rx="6"/></g>
+<text x="567" y="3703" class="lg">subagent</text>
+<g class="chip tool"><rect x="625" y="3693" width="22" height="12" rx="6"/></g>
+<text x="653" y="3703" class="lg">tool or command</text>
+<g class="chip hook"><rect x="751" y="3693" width="22" height="12" rx="6"/></g>
+<text x="779" y="3703" class="lg">hook event</text>
+<path d="M118 3713 l6 6 l-6 6 l-6 -6 z" class="gu"/>
+<text x="130" y="3723" class="lg">gate, you decide</text>
+<path d="M242 3713 l6 6 l-6 6 l-6 -6 z" class="ga"/>
+<text x="254" y="3723" class="lg">gate, auto</text>
+<circle cx="336" cy="3719" r="6" class="bl"/><text x="336" y="3722" text-anchor="middle" class="blt" style="font-size:9px">!</text>
+<text x="348" y="3723" class="lg">can stop and ask</text>
 </svg>

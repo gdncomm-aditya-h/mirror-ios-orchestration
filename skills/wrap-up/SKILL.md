@@ -14,6 +14,11 @@ Rules: change nothing until the PR is confirmed merged. Never delete a worktree,
 1. Repo = `--repo`, else the saved `defaultRepo` (`python3 <scripts>/flowconfig.py get defaultRepo`). PR = `--pr`, else the PR for the ticket's branch: take the slot's branch from `python3 <scripts>/ticket_slots.py state`, run `gh pr list --repo <repo> --search "<KEY>" --state all --json number,state,headRefName`, and keep only the PRs whose `headRefName` equals that branch. Not exactly one left (a follow-up or revert PR mentioning the key does not count): ask the engineer for the PR number, never pick one.
 2. `gh pr view <n> --repo <repo> --json state,mergedAt`. Not `MERGED`: say so and stop. No PR found: ask once for the PR number.
 
+## 1b. Split work
+Read the saved plan `~/.claude/ios-ticket-flow/plans/<KEY>-*.md` (skip this section when there is none).
+- It has a `## Parts` table (several PRs in one ticket): set the merged part's `Status` to `merged` (the part is the row whose `Branch` equals the merged PR's `headRefName`; no row matches: ask which part merged). When another part is still `todo` or `in progress`, this is **not the last part**: skip the Jira move (section 2) and the plan archive (section 3, step 3). The last part's merge does both as usual.
+- It starts with `Parent: <P>` (a subtask): the subtask itself gets the normal Jira move and archive. Also set its row to `merged` in the parent's plan `plans/<P>-*.md`, and archive the parent's plan once every row there is `merged`. Never move the parent ticket.
+
 ## 2. Move the ticket
 Read the ticket with `getJiraIssue` (Atlassian MCP; `discover` if a tool is not listed). The target depends on the issue type and is read from the workflow, not assumed: a **Bug** goes to `Code Review`; every other type goes to `Dev Testing`.
 1. `listJiraIssueTransitions`, then pick the transition whose **target status** matches (target status, not the transition's own name).
@@ -28,3 +33,7 @@ Read the ticket with `getJiraIssue` (Atlassian MCP; `discover` if a tool is not 
 
 ## 4. Report
 One short block: PR and merge time, the Jira line, slot released or kept (and why), plan archived.
+
+When it was not the last part, end with the next part, following the plan's choice:
+- Manual (the default): `Part <n+1> of <N> is next: run /ticket-to-pr <KEY>`.
+- Automatic: say so in one line, then run `ticket-to-pr <KEY>` in this session. It takes the next `todo` part.

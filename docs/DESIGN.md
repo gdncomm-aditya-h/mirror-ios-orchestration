@@ -58,9 +58,13 @@ The first version of this repo was an installer (nine `adit-workflow-*` skills, 
 - `wrap-up` handles the post-merge Jira move and cleanup. `publish-doc` puts context, plan and test cases into Confluence, and runs only with `--doc` so the flow gets no extra question.
 - The context file for new sessions is not built yet. It stays on the machine under `~/.claude/ios-ticket-flow/`, and the Confluence page is the copy teammates can read.
 - The jira-implement-v2 prompt hook can fire next to this flow, so it should be off for engineers who use this one.
+- The PR skills (`reply-pr-comments`, `pr-watch`, standalone `testforge-verify`) use the slot pool instead of their own `pr-reply` worktree: that worktree built cold and nothing tracked its cache. They take the slot that last held the branch and release only a slot they claimed.
+- Big PRs are a choice, not a block. Above `sizeCap` (500 lines, tests and generated files excluded) the flow asks at the plan and again before the PR; "leave as is" always works. Parts are sequential, and every split PR gets its own subtask when subtasks are picked. The parent ticket is left to the engineer.
+- `humanizer` is optional and recommended by the doctor; prose style never blocks a ticket. antislop was considered and dropped: iOS UI and copy come from Figma and the copy sheet, and `swift-codegen` and `swift-review` already cover code comments.
 
 ### Open items
 
 - The team version has not been run in the terminal, and its gate has not been smoke-tested there.
 - Of the first run's gaps, the unsigned simulator build and the missing screenshots in the Jira comment are still open.
 - `pr-watch`, `wrap-up` and `publish-doc` have not run on a real ticket. The watcher has unit tests against a fake `gh`.
+- The size card, subtask creation, `rekey` in a live run and the slot steps of the PR skills have not run on a real ticket; they have unit tests and skill-text tests only.

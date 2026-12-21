@@ -93,6 +93,84 @@ class PoolTest(unittest.TestCase):
                                            "--prefix", "jane").stdout)
         self.assertEqual(second["branch"], "jane/bugfix/IOS-2")
 
+    def acquire(self, repo, key, *extra, typ="story", prefix="jane"):
+        return json.loads(self.run_slots(repo, "acquire", key, "--type", typ, "--base", "develop",
+                                         "--prefix", prefix, *extra).stdout)
+
+    def test_acquire_reports_claimed_only_for_a_new_claim(self):
+        repo = self.app_repo()
+        self.assertTrue(self.acquire(repo, "IOS-1")["claimed"])
+        self.assertFalse(self.acquire(repo, "IOS-1")["claimed"])
+
+    def test_release_records_last_branch_and_acquire_prefers_that_warm_slot(self):
+        repo = self.app_repo()
+        subprocess.run([sys.executable, str(SCRIPTS / "flowconfig.py"), "set", "slots.gdncomm/SellerApp", "2"],
+                       check=True, capture_output=True, env=env(self.home))
+        self.assertEqual(self.acquire(repo, "IOS-1")["slot"], "a")
+        self.assertEqual(self.acquire(repo, "IOS-2", typ="bugfix")["slot"], "b")
+        self.run_slots(repo, "release", "IOS-1")
+        self.run_slots(repo, "release", "IOS-2")
+        self.assertEqual(ticket_slots.last_branch(Path(self.acquire(repo, "IOS-3")["worktree"]).parent / ".slots", "b"),
+                         "jane/bugfix/IOS-2")
+        self.run_slots(repo, "release", "IOS-3")
+        pr = self.acquire(repo, "PR-7", "--branch", "jane/bugfix/IOS-2", typ="pr", prefix="pr")
+        self.assertEqual((pr["slot"], pr["claimed"], pr["branch"]), ("b", True, "jane/bugfix/IOS-2"))
+
+    def test_pr_branch_without_ticket_key_gets_a_slot(self):
+        repo = self.app_repo()
+        git(repo, "checkout", "-q", "-b", "chore/bump-sdk", e=env(self.home))
+        (repo / "bump.txt").write_text("1\n")
+        git(repo, "add", "-A", e=env(self.home))
+        git(repo, "commit", "-q", "-m", "bump", e=env(self.home))
+        git(repo, "push", "-q", "origin", "chore/bump-sdk", e=env(self.home))
+        git(repo, "checkout", "-q", "develop", e=env(self.home))
+        git(repo, "branch", "-q", "-D", "chore/bump-sdk", e=env(self.home))
+        out = self.acquire(repo, "PR-12", "--branch", "chore/bump-sdk", typ="pr", prefix="pr")
+        self.assertEqual(out["branch"], "chore/bump-sdk")
+        self.assertTrue((Path(out["worktree"]) / "bump.txt").exists())
+
+    def test_rekey_moves_branch_claim_evidence_and_baseline_and_keeps_edits(self):
+        repo = self.app_repo()
+        first = self.acquire(repo, "IOS-100")
+        (Path(first["worktree"]) / "New.swift").write_text("let x = 1\n")
+        (self.home / "evidence" / "IOS-100" / "x.png").write_text("png")
+        (self.home / "baselines").mkdir(parents=True, exist_ok=True)
+        (self.home / "baselines" / "IOS-100.json").write_text("{}")
+        out = json.loads(self.run_slots(repo, "rekey", "IOS-100", "IOS-101", "--branch", "jane/story/IOS-101").stdout)
+        self.assertEqual((out["slot"], out["key"], out["branch"]), ("a", "IOS-101", "jane/story/IOS-101"))
+        self.assertTrue((Path(out["worktree"]) / "New.swift").exists())
+        self.assertEqual(git(Path(out["worktree"]), "branch", "--show-current", e=env(self.home)), "jane/story/IOS-101")
+        self.assertTrue((self.home / "evidence" / "IOS-101" / "x.png").exists())
+        self.assertFalse((self.home / "evidence" / "IOS-100").exists())
+        self.assertTrue((self.home / "baselines" / "IOS-101.json").exists())
+        self.assertFalse(self.acquire(repo, "IOS-101")["claimed"])
+
+    def test_rekey_refuses_a_branch_already_on_origin(self):
+        repo = self.app_repo()
+        wt = Path(self.acquire(repo, "IOS-100")["worktree"])
+        (wt / "a.txt").write_text("a\n")
+        git(wt, "add", "-A", e=env(self.home))
+        git(wt, "commit", "-q", "-m", "a", e=env(self.home))
+        git(wt, "push", "-q", "origin", "jane/story/IOS-100", e=env(self.home))
+        r = self.run_slots(repo, "rekey", "IOS-100", "IOS-101", "--branch", "jane/story/IOS-101", check=False)
+        self.assertEqual(r.returncode, 4)
+        self.assertIn("already on origin", r.stderr)
+
+    def test_pr_branch_is_fetched_when_the_clone_only_fetches_its_default_branch(self):
+        repo = self.app_repo()
+        git(repo, "checkout", "-q", "-b", "jane/story/IOS-5", e=env(self.home))
+        (repo / "five.txt").write_text("5\n")
+        git(repo, "add", "-A", e=env(self.home))
+        git(repo, "commit", "-q", "-m", "five", e=env(self.home))
+        git(repo, "push", "-q", "origin", "jane/story/IOS-5", e=env(self.home))
+        git(repo, "checkout", "-q", "develop", e=env(self.home))
+        git(repo, "branch", "-q", "-D", "jane/story/IOS-5", e=env(self.home))
+        git(repo, "branch", "-q", "-D", "-r", "origin/jane/story/IOS-5", e=env(self.home))
+        git(repo, "config", "remote.origin.fetch", "+refs/heads/develop:refs/remotes/origin/develop", e=env(self.home))
+        out = self.acquire(repo, "IOS-5", "--branch", "jane/story/IOS-5", typ="pr", prefix="pr")
+        self.assertTrue(out["reused"])
+        self.assertTrue((Path(out["worktree"]) / "five.txt").exists())
+
     def packages_repo(self, script):
         return self.app_repo(extra={"SwiftPackages.sh": script, "SwiftPackageList.txt": "a\n"})
 
@@ -316,6 +394,21 @@ class PoolTest(unittest.TestCase):
         self.run_slots(repo, "release", "IOS-1")
         self.assertIn("new.txt", self.wgit(wt, "status", "--porcelain"))
         self.assertFalse((wt.parent / ".slots/a.lock").exists())
+
+    def test_package_rekey_refuses_an_occupied_target_and_changes_nothing(self):
+        repo = make_repo(self.work, "blue-utils", branch="master", files={"Package.swift": 'Package(name: "U")'})
+        git(repo, "config", "url." + str(self.work / "blue-utils-origin.git") + ".insteadOf",
+            "git@github.com:gdncomm/blue-utils.git", e=env(self.home))
+        git(repo, "remote", "set-url", "origin", "git@github.com:gdncomm/blue-utils.git", e=env(self.home))
+        out = json.loads(self.run_slots(repo, "acquire", "IOS-9", "--type", "story", "--base", "master",
+                                        "--prefix", "jane").stdout)
+        (Path(out["worktree"]).parent / "IOS-10").mkdir()
+        r = self.run_slots(repo, "rekey", "IOS-9", "IOS-10", "--branch", "jane/story/IOS-10", check=False)
+        self.assertEqual(r.returncode, 4)
+        self.assertEqual(git(Path(out["worktree"]), "branch", "--show-current", e=env(self.home)), "jane/story/IOS-9")
+        again = json.loads(self.run_slots(repo, "acquire", "IOS-9", "--type", "story", "--base", "master",
+                                          "--prefix", "jane").stdout)
+        self.assertFalse(again["claimed"])
 
     def test_package_repo_gets_plain_worktree_removed_on_release(self):
         repo = make_repo(self.work, "blue-utils", branch="master", files={"Package.swift": 'Package(name: "U")'})

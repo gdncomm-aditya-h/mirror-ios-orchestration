@@ -61,7 +61,7 @@ Run log: <flow home>/state/review-open-prs/last-run.md (Table 2 of the last run,
 Within this skill, do these without asking the user, per PR and per run:
 
 1. Read everything on the PR via `gh`: metadata, diff, files, reviews, inline comments, issue comments, reactions.
-2. Compose review comments.
+2. Compose review comments. If the humanizer skill is installed, run it on this text before posting; if not, post it as is.
 3. Post them (inline review comments, thread replies, 👍 reactions).
 4. Approve (event `APPROVE`) when the Approval rules below allow it; otherwise the review is `COMMENT`.
 5. Resolve **my own** review threads once the code is fixed (step 3b, run before the review and again after posting). Never anyone else's.

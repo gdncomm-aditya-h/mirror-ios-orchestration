@@ -156,7 +156,7 @@ class PluginTest(unittest.TestCase):
         os.environ.pop("IOS_TICKET_FLOW_HOME", None)
         self.tmp.cleanup()
 
-    def write(self, installed, markets=("agent-plugins", "ponytail", "ecc", "claude-plugins-official")):
+    def write(self, installed, markets=("agent-plugins", "ponytail", "ecc", "claude-plugins-official", "humanizer")):
         (self.plugins / "installed_plugins.json").write_text(json.dumps({"plugins": {k: [] for k in installed}}))
         (self.plugins / "known_marketplaces.json").write_text(json.dumps({m: {} for m in markets}))
 
@@ -165,7 +165,7 @@ class PluginTest(unittest.TestCase):
 
     def test_all_installed_is_clean(self):
         self.write(["mobileapps-foundation@agent-plugins", "security-review@agent-plugins",
-                    "superpowers@claude-plugins-official", "ponytail@ponytail", "ecc@ecc"])
+                    "superpowers@claude-plugins-official", "ponytail@ponytail", "ecc@ecc", "humanizer@humanizer"])
         self.assertTrue(all(s == "ok" for s in self.status().values()))
         self.assertEqual(doctor.missing_plugins(), [])
         self.assertEqual(doctor.preflight(["plugins"], doctor.check_plugins()), [])
@@ -179,6 +179,20 @@ class PluginTest(unittest.TestCase):
         self.assertIn("BLOCKER: mobileapps-foundation", lines[0])
         self.assertIn("BLOCKER: security-review", lines[1])
         self.assertIn("/setup", lines[0])
+
+    def test_humanizer_is_optional_and_recommended(self):
+        self.write(["mobileapps-foundation@agent-plugins", "security-review@agent-plugins"])
+        self.assertEqual(self.status()["humanizer"], "not installed")
+        self.assertEqual(doctor.preflight(["plugins"], doctor.check_plugins()), [])
+        self.assertIn("humanizer", [p["name"] for p in doctor.missing_plugins()])
+
+    def test_loose_humanizer_skill_counts_as_installed(self):
+        self.write(["mobileapps-foundation@agent-plugins", "security-review@agent-plugins"])
+        skill = Path(self.tmp.name) / "skills" / "humanizer"
+        skill.mkdir(parents=True)
+        (skill / "SKILL.md").write_text("x")
+        self.assertEqual(self.status()["humanizer"], "ok")
+        self.assertNotIn("humanizer", [p["name"] for p in doctor.missing_plugins()])
 
     def test_no_audit_engine_when_ponytail_and_ecc_are_both_missing(self):
         self.write(["mobileapps-foundation@agent-plugins"])
@@ -204,7 +218,7 @@ class PluginTest(unittest.TestCase):
                            env=dict(os.environ))
         out = json.loads(r.stdout)
         self.assertTrue(out["checked"])
-        self.assertEqual({m["name"] for m in out["missing"]}, {"superpowers", "ponytail", "ecc"})
+        self.assertEqual({m["name"] for m in out["missing"]}, {"superpowers", "ponytail", "ecc", "humanizer"})
 
 
 class TestForgeTest(unittest.TestCase):

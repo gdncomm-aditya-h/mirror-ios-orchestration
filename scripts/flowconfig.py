@@ -2,7 +2,8 @@
 """Per-engineer settings for the ios-orchestration skills.
 
   flowconfig.py get [key]            print one value (or the whole file)
-  flowconfig.py set <key> <value>    key: defaultRepo | branchPrefix | jiraProject | slots.<owner/repo> | profile.<owner/repo>
+  flowconfig.py set <key> <value>    key: defaultRepo | branchPrefix | jiraProject | sizeCap | slots.<owner/repo> |
+                                     profile.<owner/repo>
   flowconfig.py slots <owner/repo> <app|package>   print the slot count that applies
 
 The file is ~/.claude/ios-ticket-flow/config.json (override the folder with IOS_TICKET_FLOW_HOME).
@@ -16,7 +17,8 @@ import sys
 from pathlib import Path
 
 DEFAULT_REPO = "gdncomm/BlibliIOSApp"
-DEFAULTS = {"defaultRepo": DEFAULT_REPO, "branchPrefix": None, "jiraProject": "IOS", "slots": {}, "profile": {}}
+DEFAULTS = {"defaultRepo": DEFAULT_REPO, "branchPrefix": None, "jiraProject": "IOS", "slots": {}, "profile": {},
+            "sizeCap": 500}
 REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 
 
@@ -64,6 +66,10 @@ def set_value(cfg, key, value):
         if not re.fullmatch(r"[A-Z][A-Z0-9]+", value or ""):
             raise ValueError("jiraProject must look like IOS")
         cfg[key] = value
+    elif key == "sizeCap":
+        if not (value or "").isdigit() or not 50 <= int(value) <= 10000:
+            raise ValueError("sizeCap must be a number from 50 to 10000")
+        cfg[key] = int(value)
     elif key.startswith("slots."):
         repo = key[len("slots."):]
         if not valid_repo(repo) or not value.isdigit() or not 1 <= int(value) <= 8:

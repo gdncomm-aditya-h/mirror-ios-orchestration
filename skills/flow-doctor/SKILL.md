@@ -17,4 +17,4 @@ The other ios-orchestration skills already run a quiet, cached preflight of the 
    - `mcp__ccd_session_mgmt__set_session_permission_mode`: needed to switch to auto mode by itself. Missing: the engineer presses Shift+Tab.
    - GitHub tools `mcp__github__create_pull_request`: optional; `gh` is used when absent.
 3. Print one verdict line: `app mode` (simulator tool and mode switch present), `cli mode` (neither), or the mixed case with what is missing.
-4. List fixes in the order they unblock the flow: missing tool, `gh auth login`, run `setup` for missing plugins, install an iOS runtime, set the branch prefix with `flow-config`, clear an expired gate with `ticket_gate.py clear <KEY>`.
+4. List fixes in the order they unblock the flow: missing tool, `gh auth login`, run `setup` for missing plugins (an optional `humanizer` only polishes the prose the flow posts; recommend it, never require it), install an iOS runtime, set the branch prefix with `flow-config`, clear an expired gate with `ticket_gate.py clear <KEY>`.

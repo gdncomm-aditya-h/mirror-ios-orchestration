@@ -10,10 +10,11 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from gitfixture import SCRIPTS
+from gitfixture import SCRIPTS, env, git, make_repo
 
 sys.path.insert(0, str(SCRIPTS))
 import clean  # noqa: E402
+import ticket_slots  # noqa: E402
 
 DAY = 86400
 
@@ -120,6 +121,30 @@ class CleanTest(unittest.TestCase):
         out = self.run_main("--log-max-mb", "1")
         logs_row = next(l for l in out.splitlines() if l.startswith("logs"))
         self.assertEqual(logs_row.split()[1], "0")
+
+
+class PrReplyTest(unittest.TestCase):
+    run_main = CleanTest.run_main
+
+    def setUp(self):
+        CleanTest.setUp(self)
+        self.repo = make_repo(Path(self.tmp.name).resolve(), "App")
+        os.chdir(self.repo)
+        self.wt = ticket_slots.pool_dirs("gdncomm/App", self.repo)[1] / "pr-reply"
+        git(self.repo, "worktree", "add", "-q", "--detach", str(self.wt), "develop", e=env(self.home))
+
+    def test_pr_reply_listed_in_dry_run_and_removed_when_clean(self):
+        out = self.run_main("--repo", "gdncomm/App", "--categories", "pr-reply")
+        self.assertIn("pr-reply", out)
+        self.assertTrue(self.wt.exists())
+        self.run_main("--repo", "gdncomm/App", "--categories", "pr-reply", "--apply")
+        self.assertFalse(self.wt.exists())
+
+    def test_dirty_pr_reply_is_kept(self):
+        (self.wt / "wip.txt").write_text("x")
+        out = self.run_main("--repo", "gdncomm/App", "--categories", "pr-reply", "--apply")
+        self.assertIn("pr-reply: kept (uncommitted changes)", out)
+        self.assertTrue((self.wt / "wip.txt").exists())
 
 
 if __name__ == "__main__":

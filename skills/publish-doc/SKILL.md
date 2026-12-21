@@ -21,7 +21,7 @@ From the saved plan file, in this order, under the doc's own sections:
 4. **Open questions**: the plan's assumptions that still need an owner.
 
 ## 3. Show the draft, then publish
-1. Show the full draft in chat. Point out Assumptions and Open Questions and ask whether the engineer wants to resolve any first. Ask with `AskUserQuestion`: "Publish to Confluence?" (Publish / Change something / Not now). Anything but Publish stops here with nothing written.
+1. For the draft's prose (not code, tables or links): If the humanizer skill is installed, run it on this text before posting; if not, post it as is. Then show the full draft in chat. Point out Assumptions and Open Questions and ask whether the engineer wants to resolve any first. Ask with `AskUserQuestion`: "Publish to Confluence?" (Publish / Change something / Not now). Anything but Publish stops here with nothing written.
 2. Location: `--parent` if given, else ask exactly as `jira-doc-generator` Step 6 does (its default folder, or a pasted link). Read the parent back and show its title. Never create or search for folders.
 3. Title `[<KEY>] <ticket title>`, with a link to the ticket at the top. Create it with the Confluence create tool (see the tool-name table in `jira-doc-generator`; use `discover` if neither name is listed). Page already exists for this key: update it instead of creating a second one.
 4. Comment on the ticket with a markdown link to the page: `[<page title>](<url>)`, `contentFormat: markdown`. If the comment fails, say so with the reason and repeat the link; never retry the publish.
