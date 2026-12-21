@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Orchestration with a laptop or Jenkins option per phase</title>
+  <title>Ticket to PR: laptop or Jenkins per phase</title>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -20,88 +20,90 @@
 <body>
   <div class="frame">
     <p class="eyebrow">Swimlane · Helicopter view · Diagram Design</p>
-    <h1>Orchestration with a laptop or Jenkins option per phase</h1>
+    <h1>Ticket to PR: laptop or Jenkins per phase</h1>
     <div class="diagram-container">
-      <svg viewBox="0 0 1280 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="orchestration-overview-title orchestration-overview-desc">
-        <title id="orchestration-overview-title">Orchestration with a laptop or Jenkins option per phase</title>
-        <desc id="orchestration-overview-desc">Swimlane of the ticket-to-PR flow: plan, implement and review can each run on the laptop or on Jenkins, while verify always runs on the laptop.</desc>
+      <svg viewBox="0 0 1280 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="orchestration-jenkins-overview-title orchestration-jenkins-overview-desc">
+        <title id="orchestration-jenkins-overview-title">Ticket to PR: laptop or Jenkins per phase</title>
+        <desc id="orchestration-jenkins-overview-desc">Swimlane of ticket-to-pr from start to wrap-up: planning and implementation run on the laptop or on Jenkins, audit and verify always run on the laptop, and two size checks let the engineer split a big change into parts or subtasks.</desc>
         <defs>
           <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
           <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
         </defs>
         <rect width="100%" height="100%" fill="#f5f5f5"/>
 <rect x="24" y="24" width="1232" height="130" fill="none" stroke="rgba(45,49,66,0.14)" stroke-width="1"/>
-<text x="36" y="87.0" fill="#4f5d75" font-size="9" font-weight="500" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">YOU</text>
-<text x="36" y="101.0" fill="#4f5d75" font-size="9" font-weight="400" text-anchor="start" font-family="'Geist', system-ui, sans-serif" font-style="italic">decisions and gates</text>
+<text x="36" y="87" fill="#4f5d75" font-size="9" font-weight="500" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">YOU</text>
+<text x="36" y="101" fill="#4f5d75" font-size="9" font-weight="400" text-anchor="start" font-family="'Geist', system-ui, sans-serif" font-style="italic">decisions and gates</text>
 <rect x="24" y="154" width="1232" height="200" fill="rgba(45,49,66,0.04)" stroke="rgba(45,49,66,0.14)" stroke-width="1"/>
-<text x="36" y="252.0" fill="#4f5d75" font-size="9" font-weight="500" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">YOUR MAC</text>
-<text x="36" y="266.0" fill="#4f5d75" font-size="9" font-weight="400" text-anchor="start" font-family="'Geist', system-ui, sans-serif" font-style="italic">skills, slots, Xcode</text>
+<text x="36" y="252" fill="#4f5d75" font-size="9" font-weight="500" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">YOUR MAC</text>
+<text x="36" y="266" fill="#4f5d75" font-size="9" font-weight="400" text-anchor="start" font-family="'Geist', system-ui, sans-serif" font-style="italic">skills, warm slots, Xcode</text>
 <rect x="24" y="354" width="1232" height="180" fill="rgba(46,90,168,0.06)" stroke="rgba(45,49,66,0.14)" stroke-width="1"/>
-<text x="36" y="442.0" fill="#4f5d75" font-size="9" font-weight="500" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">JENKINS CLOUD</text>
-<text x="36" y="456.0" fill="#4f5d75" font-size="9" font-weight="400" text-anchor="start" font-family="'Geist', system-ui, sans-serif" font-style="italic">optional, no Xcode</text>
+<text x="36" y="442" fill="#4f5d75" font-size="9" font-weight="500" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">JENKINS CLOUD</text>
+<text x="36" y="456" fill="#4f5d75" font-size="9" font-weight="400" text-anchor="start" font-family="'Geist', system-ui, sans-serif" font-style="italic">optional, no Xcode</text>
 <path d="M306 134 V224 Q306 232 314 232 H428" fill="none" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#arrow)"/>
 <path d="M514 190 V134" fill="none" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#arrow)"/>
 <path d="M600 92 H714 Q722 92 722 100 V190" fill="none" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#arrow)"/>
 <path d="M808 232 H844" fill="none" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#arrow)"/>
-<path d="M1016 232 H1052" fill="none" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M930 190 V100 Q930 92 938 92 H1052" fill="none" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M1138 134 V190" fill="none" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#arrow)"/>
 <path d="M514 274 V392" fill="none" stroke="#2e5aa8" stroke-width="1.4" stroke-dasharray="5,4" marker-start="url(#arrow-link)" marker-end="url(#arrow-link)"/>
 <rect x="523" y="325" width="34" height="16" fill="#f5f5f5"/>
-<text x="540" y="336" fill="#2e5aa8" font-size="9" font-weight="600" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" >OR</text>
+<text x="540" y="336" fill="#2e5aa8" font-size="9" font-weight="600" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">OR</text>
 <path d="M722 274 V392" fill="none" stroke="#2e5aa8" stroke-width="1.4" stroke-dasharray="5,4" marker-start="url(#arrow-link)" marker-end="url(#arrow-link)"/>
 <rect x="731" y="325" width="34" height="16" fill="#f5f5f5"/>
-<text x="748" y="336" fill="#2e5aa8" font-size="9" font-weight="600" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" >OR</text>
-<path d="M1138 274 V392" fill="none" stroke="#2e5aa8" stroke-width="1.4" stroke-dasharray="5,4" marker-start="url(#arrow-link)" marker-end="url(#arrow-link)"/>
-<rect x="1147" y="325" width="34" height="16" fill="#f5f5f5"/>
-<text x="1164" y="336" fill="#2e5aa8" font-size="9" font-weight="600" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" >OR</text>
+<text x="748" y="336" fill="#2e5aa8" font-size="9" font-weight="600" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">OR</text>
 <rect x="220" y="50" width="172" height="84" rx="6" fill="#f5f5f5"/>
 <rect x="220" y="50" width="172" height="84" rx="6" fill="#ffffff" stroke="#2d3142" stroke-opacity="0.45" stroke-width="1.2"/>
-<text x="232" y="76" fill="#2d3142" font-size="14" font-weight="600" text-anchor="start" font-family="'Geist', system-ui, sans-serif" >Choose backend</text>
-<text x="232" y="94" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >per phase: laptop or</text>
-<text x="232" y="108" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >Jenkins, laptop default</text>
+<text x="232" y="76" fill="#2d3142" font-size="14" font-weight="600" text-anchor="start" font-family="'Geist', system-ui, sans-serif" >Start the ticket</text>
+<text x="232" y="94" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >repo, version, model;</text>
+<text x="232" y="108" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >--jenkins picks phases</text>
 <rect x="428" y="50" width="172" height="84" rx="6" fill="#f5f5f5"/>
 <rect x="428" y="50" width="172" height="84" rx="6" fill="#ffffff" stroke="#2d3142" stroke-opacity="0.45" stroke-width="1.2"/>
-<text x="440" y="76" fill="#2d3142" font-size="14" font-weight="600" text-anchor="start" font-family="'Geist', system-ui, sans-serif" >Approve plan</text>
-<text x="440" y="94" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >one click, as today</text>
+<text x="440" y="76" fill="#2d3142" font-size="14" font-weight="600" text-anchor="start" font-family="'Geist', system-ui, sans-serif" >Approve the plan</text>
+<text x="440" y="94" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >size check 1 on Est.</text>
+<text x="440" y="108" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >lines: 1 PR, parts or</text>
+<text x="440" y="122" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >one subtask per PR</text>
 <polygon points="574,62 584,72 574,82 564,72" fill="none" stroke="#c98a14" stroke-width="1.6"/>
+<rect x="1052" y="50" width="172" height="84" rx="6" fill="#f5f5f5"/>
+<rect x="1052" y="50" width="172" height="84" rx="6" fill="#ffffff" stroke="#2d3142" stroke-opacity="0.45" stroke-width="1.2"/>
+<text x="1064" y="76" fill="#2d3142" font-size="14" font-weight="600" text-anchor="start" font-family="'Geist', system-ui, sans-serif" >Size check 2</text>
+<text x="1064" y="94" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >real diff vs sizeCap;</text>
+<text x="1064" y="108" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >split, or rekey the</text>
+<text x="1064" y="122" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >code to a subtask</text>
+<polygon points="1198,62 1208,72 1198,82 1188,72" fill="none" stroke="#c98a14" stroke-width="1.6"/>
 <rect x="428" y="190" width="172" height="84" rx="6" fill="#f5f5f5"/>
 <rect x="428" y="190" width="172" height="84" rx="6" fill="#ffffff" stroke="#2d3142" stroke-opacity="0.45" stroke-width="1.2"/>
 <text x="440" y="216" fill="#2d3142" font-size="14" font-weight="600" text-anchor="start" font-family="'Geist', system-ui, sans-serif" >Plan and enrich</text>
-<text x="440" y="234" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >plan-from-ticket,</text>
-<text x="440" y="248" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >DoD, test cases, review</text>
+<text x="440" y="234" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >plan-from-ticket, DoD,</text>
+<text x="440" y="248" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >test cases, Est. lines</text>
 <rect x="636" y="190" width="172" height="84" rx="6" fill="#f5f5f5"/>
 <rect x="636" y="190" width="172" height="84" rx="6" fill="#ffffff" stroke="#2d3142" stroke-opacity="0.45" stroke-width="1.2"/>
-<text x="648" y="216" fill="#2d3142" font-size="14" font-weight="600" text-anchor="start" font-family="'Geist', system-ui, sans-serif" >Implement, audit</text>
-<text x="648" y="234" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >sub-agent, codegen,</text>
-<text x="648" y="248" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >audit, 2 fix rounds</text>
+<text x="648" y="216" fill="#2d3142" font-size="14" font-weight="600" text-anchor="start" font-family="'Geist', system-ui, sans-serif" >Implement</text>
+<text x="648" y="234" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >warm slot, sub-agent,</text>
+<text x="648" y="248" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >team codegen skills</text>
 <rect x="844" y="190" width="172" height="84" rx="6" fill="#f5f5f5"/>
 <rect x="844" y="190" width="172" height="84" rx="6" fill="#fbe9e2" stroke="#bf4520" stroke-width="1.6"/>
-<text x="856" y="216" fill="#2d3142" font-size="14" font-weight="600" text-anchor="start" font-family="'Geist', system-ui, sans-serif" >Verify</text>
-<text x="856" y="234" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >build, unit and UI tests,</text>
-<text x="856" y="248" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >gates. Always local.</text>
+<text x="856" y="216" fill="#2d3142" font-size="14" font-weight="600" text-anchor="start" font-family="'Geist', system-ui, sans-serif" >Audit and verify</text>
+<text x="856" y="234" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >review loops, build,</text>
+<text x="856" y="248" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >tests, gate. Always</text>
+<text x="856" y="262" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >on the laptop.</text>
 <rect x="1052" y="190" width="172" height="84" rx="6" fill="#f5f5f5"/>
 <rect x="1052" y="190" width="172" height="84" rx="6" fill="#ffffff" stroke="#2d3142" stroke-opacity="0.45" stroke-width="1.2"/>
-<text x="1064" y="216" fill="#2d3142" font-size="14" font-weight="600" text-anchor="start" font-family="'Geist', system-ui, sans-serif" >Draft PR, review</text>
-<text x="1064" y="234" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >gate, Jira evidence,</text>
-<text x="1064" y="248" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >reply-pr-comments</text>
+<text x="1064" y="216" fill="#2d3142" font-size="14" font-weight="600" text-anchor="start" font-family="'Geist', system-ui, sans-serif" >PR and follow-up</text>
+<text x="1064" y="234" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >draft PR, Jira evidence,</text>
+<text x="1064" y="248" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >pr-watch fixes in a</text>
+<text x="1064" y="262" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >warm slot, wrap-up</text>
 <rect x="428" y="392" width="172" height="100" rx="6" fill="#f5f5f5"/>
 <rect x="428" y="392" width="172" height="100" rx="6" fill="#eaf0fa" stroke="#2e5aa8" stroke-width="1.4" stroke-dasharray="5,4"/>
 <text x="440" y="412" fill="#2e5aa8" font-size="8" font-weight="600" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">JENKINS</text>
 <text x="440" y="432" fill="#2d3142" font-size="14" font-weight="600" text-anchor="start" font-family="'Geist', system-ui, sans-serif" >PLAN run</text>
-<text x="440" y="450" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >plan.txt on the ticket</text>
-<text x="440" y="464" fill="#bf4520" font-size="10" font-weight="600" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >spike: 3 min 6 s</text>
+<text x="440" y="450" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >plan on the ticket,</text>
+<text x="440" y="464" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >laptop enriches it</text>
 <rect x="636" y="392" width="172" height="100" rx="6" fill="#f5f5f5"/>
 <rect x="636" y="392" width="172" height="100" rx="6" fill="#eaf0fa" stroke="#2e5aa8" stroke-width="1.4" stroke-dasharray="5,4"/>
 <text x="648" y="412" fill="#2e5aa8" font-size="8" font-weight="600" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">JENKINS</text>
 <text x="648" y="432" fill="#2d3142" font-size="14" font-weight="600" text-anchor="start" font-family="'Geist', system-ui, sans-serif" >IMPLEMENTATION run</text>
-<text x="648" y="450" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >pushes ai/&lt;KEY&gt;,</text>
-<text x="648" y="464" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >opens PR, never compiled</text>
-<text x="648" y="480" fill="#bf4520" font-size="10" font-weight="600" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >spike: setup blocked</text>
-<rect x="1052" y="392" width="172" height="100" rx="6" fill="#f5f5f5"/>
-<rect x="1052" y="392" width="172" height="100" rx="6" fill="#eaf0fa" stroke="#2e5aa8" stroke-width="1.4" stroke-dasharray="5,4"/>
-<text x="1064" y="412" fill="#2e5aa8" font-size="8" font-weight="600" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">JENKINS</text>
-<text x="1064" y="432" fill="#2d3142" font-size="14" font-weight="600" text-anchor="start" font-family="'Geist', system-ui, sans-serif" >REVIEW, FIX runs</text>
-<text x="1064" y="450" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >inline PR comments,</text>
-<text x="1064" y="464" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >comment, conflict fixes</text>
+<text x="648" y="450" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >pushes ai/&lt;KEY&gt;, PR;</text>
+<text x="648" y="464" fill="#4f5d75" font-size="10" font-weight="400" text-anchor="start" font-family="'Geist Mono', ui-monospace, monospace" >laptop takes it over</text>
 <text x="852" y="418" fill="#4f5d75" font-size="13" font-weight="400" text-anchor="start" font-family="'Instrument Serif', 'Noto Serif', serif" font-style="italic">No Xcode in the pod: Jenkins</text>
 <text x="852" y="435" fill="#4f5d75" font-size="13" font-weight="400" text-anchor="start" font-family="'Instrument Serif', 'Noto Serif', serif" font-style="italic">never builds or runs tests.</text>
 <text x="852" y="452" fill="#4f5d75" font-size="13" font-weight="400" text-anchor="start" font-family="'Instrument Serif', 'Noto Serif', serif" font-style="italic">Its PR becomes a draft, then</text>
