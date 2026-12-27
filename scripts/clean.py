@@ -191,14 +191,19 @@ def main(argv=None):
         size = tree_size(wt) if wt.is_dir() else 0
         if not wt.is_dir():
             rows.append(("pr-reply", 0, 0, "none"))
-        elif ticket_slots.run("git", "status", "--porcelain", cwd=wt, check=False):
-            print("pr-reply: kept (uncommitted changes)")
-            rows.append(("pr-reply", 0, 0, "kept: uncommitted changes"))
         else:
-            if args.apply:
-                ticket_slots.run("git", "worktree", "remove", str(wt), cwd=wt)
-            rows.append(("pr-reply", 1, size, "remove the retired pr-reply worktree (its branch stays)"))
-            freed += size
+            try:  # a failing status must not read as clean
+                kept = "uncommitted changes" if ticket_slots.run("git", "status", "--porcelain", cwd=wt) else ""
+                if not kept and args.apply:
+                    ticket_slots.run("git", "worktree", "remove", str(wt), cwd=wt)
+            except ticket_slots.Fail as e:
+                kept = str(e)
+            if kept:
+                print(f"pr-reply: kept ({kept})")
+                rows.append(("pr-reply", 0, 0, f"kept: {kept}"))
+            else:
+                rows.append(("pr-reply", 1, size, "remove the retired pr-reply worktree (its branch stays)"))
+                freed += size
 
     print(f"{'category':<10} {'items':>5} {'size':>7}  action")
     for name, n, size, note in rows:

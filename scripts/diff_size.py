@@ -5,8 +5,8 @@
 
 Total = added + deleted lines of what the working tree changes against the merge-base of <base> and HEAD
 (committed, staged, unstaged and untracked, read through a private copy of the index so nothing is staged). A rename\ncounts once, under its new path, even when it was never staged.
-Binary files count 0. Excluded: tests (a path segment named or ending in Tests / UITests, fixtures inside them),
-project.pbxproj, *.xcassets, Package.resolved and __Snapshots__. Localizable strings and app-target mocks count.
+Binary files count 0. Excluded: tests (a folder ending in Tests / UITests / XCUITest or holding SwiftTesting, with all in it, or a
+file ending in Tests), TestForge macros, project.pbxproj, *.xcassets, Package.resolved and __Snapshots__. Localizable strings and app-target mocks count.
 The cap is flowconfig's sizeCap (default 500).
 
 Prints JSON {total, cap, over, files: [{path, added, deleted, excluded}]}, excluded being a reason or null.
@@ -23,12 +23,16 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import flowconfig  # noqa: E402
+from changed_coverage import is_test_file  # noqa: E402
+from ticket_gate import MACRO_RE  # noqa: E402
 
 
 def exclusion(path):
     parts = path.split("/")
-    if any(p.endswith("Tests") for p in parts[:-1]) or Path(parts[-1]).stem.endswith("Tests"):
+    if is_test_file(path) or Path(parts[-1]).stem.endswith("Tests"):
         return "test"
+    if MACRO_RE.match(path):  # TestForge records these during verify
+        return "generated"
     if parts[-1] == "project.pbxproj":
         return "generated"
     if any(p.endswith(".xcassets") for p in parts):

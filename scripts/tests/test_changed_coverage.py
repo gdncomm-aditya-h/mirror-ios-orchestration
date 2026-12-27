@@ -94,6 +94,25 @@ class PureTest(unittest.TestCase):
         self.assertEqual([f["path"] for f in res["files"]], ["A/CartService.swift", "A/CartViewModel.swift"])
         self.assertEqual([s["path"] for s in res["skipped"]], ["A/ProductView.swift"])
 
+    @unittest.skipUnless(REPORT_PY.exists(), "run-tests is not part of this checkout (the mirror repo)")
+    def test_business_filter_hides_presenters_and_any_file_with_ui_code(self):
+        with tempfile.TemporaryDirectory() as root:
+            os.makedirs(os.path.join(root, "A"))
+            for name, body in {"PriceHelper": "import Foundation\n", "ColorHelper": "import UIKit\nlet v = UILabel()\n", "BadgeHandler": "let l = UILabel()\n", "SyncHandler": "import Foundation\n", "CartViewModel": "let v = UIView()\n", "PayService": "let l = UILabel()\n", "OrderViewModel": "import Foundation\n", "TintHelper": "import UIKit\nlet c = UIColor.red\n",
+                               "CartPresenter": "import Foundation\n"}.items():
+                with open(os.path.join(root, "A", name + ".swift"), "w") as f:
+                    f.write(body)
+            exclude = cc.load_business_filter(str(REPORT_PY), root)
+            self.assertIsNone(exclude("A/PriceHelper.swift"))
+            self.assertEqual(exclude("A/ColorHelper.swift"), "UI helper")
+            self.assertIsNone(exclude("A/TintHelper.swift"))
+            self.assertEqual(exclude("A/BadgeHandler.swift"), "UI handler")
+            self.assertIsNone(exclude("A/SyncHandler.swift"))
+            self.assertIsNotNone(exclude("A/CartPresenter.swift"))
+            self.assertIsNone(exclude("A/CartViewModel.swift"))
+            self.assertEqual(exclude("A/PayService.swift"), "UI code")
+            self.assertIsNone(exclude("A/OrderViewModel.swift"))
+
     def test_paths_with_spaces_and_quotes_are_kept(self):
         d = "+++ b/App/My File.swift\t\n@@ -1 +1 @@\n+x\n+++ \"b/App/Caf\\303\\251.swift\"\n@@ -1 +1 @@\n+y\n"
         self.assertIn("App/My File.swift", cc.parse_diff(d))

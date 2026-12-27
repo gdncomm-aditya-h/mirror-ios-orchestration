@@ -22,7 +22,9 @@ class ExclusionTest(unittest.TestCase):
                  "App.xcworkspace/xcshareddata/swiftpm/Package.resolved": "lockfile",
                  "App/__Snapshots__/Home.png": "snapshot", "AppTests/Fixtures/home.json": "test",
                  "App/Home/HomeView.swift": None, "App/en.lproj/Localizable.strings": None,
-                 "App/Mocks/HomeMock.swift": None}
+                 "App/Mocks/HomeMock.swift": None,
+                 "BlibliMobile-iOS/BliBliMobile-SwiftTesting/Mocks/M.swift": "test",
+                 "BlibliMobile-iOS/TestForgeMacros/IOS-1-C1.json": "generated", "macros/m.json": None}
         for path, want in cases.items():
             self.assertEqual(diff_size.exclusion(path), want, path)
 

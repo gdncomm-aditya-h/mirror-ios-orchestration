@@ -31,7 +31,7 @@ HUNK_RX = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@")
 LINE_RX = re.compile(r"^\s*(\d+):\s+(\*|\d+)(?!\d)")
 THIRD_PARTY = ("Pods/", "SwiftPackages/", "ExtFrameworks/", "Carthage/")
 FILTER_NAMES = {"NON_BUSINESS_NAMES", "NON_BUSINESS_DIRS", "NON_BUSINESS_RX", "VIEWMODEL_RX", "KEEP_RX",
-                "VIEW_DIR_RX", "MODEL_RX", "_name_regex", "exclude_reason"}
+                "VIEW_DIR_RX", "MODEL_RX", "HELPER_RX", "UI_RX", "EXT", "_name_regex", "has_ui_code", "exclude_reason"}
 
 
 def is_test_file(rel):
@@ -63,8 +63,9 @@ def parse_xccov(text):
     return out
 
 
-def load_business_filter(report_py):
-    """Return exclude_reason(rel) from run-tests' generate_report.py, or None when it cannot be read."""
+def load_business_filter(report_py, root="."):
+    """Return exclude_reason(rel) from run-tests' generate_report.py, or None when it cannot be read.
+    `root` is the repo root that `rel` is relative to (helpers are read to look for UI code)."""
     try:
         with open(report_py) as f:
             tree = ast.parse(f.read())
@@ -77,7 +78,7 @@ def load_business_filter(report_py):
                 names = [node.name]
             if FILTER_NAMES & set(names):
                 keep.append(node)
-        ns = {"os": os, "re": re}
+        ns = {"os": os, "re": re, "root": root}
         exec(compile(ast.Module(body=keep, type_ignores=[]), report_py, "exec"), ns)
         ns["exclude_reason"]("A/B.swift")  # fails here, not mid-run, when a needed name was not extracted
         return ns["exclude_reason"]
@@ -168,7 +169,7 @@ def main(argv=None):
 
         report = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "skills", "run-tests", "scripts",
                               "generate_report.py")
-        exclude = load_business_filter(report)
+        exclude = load_business_filter(report, root)
         res = evaluate(changed, coverage_for, exclude)
     except Exception as e:
         print(f"error: {e}", file=sys.stderr)

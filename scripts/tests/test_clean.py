@@ -140,6 +140,18 @@ class PrReplyTest(unittest.TestCase):
         self.run_main("--repo", "gdncomm/App", "--categories", "pr-reply", "--apply")
         self.assertFalse(self.wt.exists())
 
+    def test_pr_reply_that_cannot_be_removed_is_kept(self):
+        git(self.repo, "worktree", "lock", str(self.wt), e=env(self.home))
+        out = self.run_main("--repo", "gdncomm/App", "--categories", "pr-reply", "--apply")
+        self.assertIn("pr-reply: kept", out)
+        self.assertTrue(self.wt.exists())
+
+    def test_pr_reply_with_a_failing_git_status_is_kept(self):
+        (self.wt / ".git").write_text("gitdir: /nonexistent\n")
+        out = self.run_main("--repo", "gdncomm/App", "--categories", "pr-reply", "--apply")
+        self.assertIn("pr-reply: kept", out)
+        self.assertTrue(self.wt.exists())
+
     def test_dirty_pr_reply_is_kept(self):
         (self.wt / "wip.txt").write_text("x")
         out = self.run_main("--repo", "gdncomm/App", "--categories", "pr-reply", "--apply")

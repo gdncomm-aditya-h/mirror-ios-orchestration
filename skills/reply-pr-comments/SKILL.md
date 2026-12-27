@@ -45,6 +45,9 @@ Classify each thread:
 
 ## 4. Fix (only for `fix` threads)
 
+Who edits follows "Who fixes" in `audit-changes`: at most 2 fix threads in 1 file are edited here, anything larger goes to a review-fix sub-agent working in the slot, with these steps in its brief. Triage, commit, push and replies stay in this session.
+
+
 1. Find the existing pattern in the codebase first (grep similar code, same module). The codebase pattern is the top priority.
 2. Then apply best practice: the smallest change that fully solves it, including callers and tests it touches.
 3. Use the repo's own codegen or style skills when they exist (for Swift in the iOS repos: `swift-codegen`).

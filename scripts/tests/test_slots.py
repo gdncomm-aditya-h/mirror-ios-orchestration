@@ -48,6 +48,7 @@ class PureTest(unittest.TestCase):
         self.assertEqual(slot_health.classify(False, None, 0), "free")
         self.assertEqual(slot_health.ticket_from_branch("jane/bugfix/IOS-47206"), "IOS-47206")
         self.assertIsNone(slot_health.ticket_from_branch("develop"))
+        self.assertEqual(slot_health.ticket_from_branch("jane/story/IOS-1-part-2"), "IOS-1")
 
 
 class PoolTest(unittest.TestCase):
@@ -102,6 +103,30 @@ class PoolTest(unittest.TestCase):
         self.assertTrue(self.acquire(repo, "IOS-1")["claimed"])
         self.assertFalse(self.acquire(repo, "IOS-1")["claimed"])
 
+    def test_acquire_never_moves_a_held_slot_to_another_branch(self):
+        repo = self.app_repo()
+        wt = Path(self.acquire(repo, "IOS-1", "--branch", "jane/story/IOS-1-part-2")["worktree"])
+        r = self.run_slots(repo, "acquire", "IOS-1", "--type", "pr", "--base", "develop", "--prefix", "pr",
+                           "--branch", "jane/story/IOS-1-part-1", check=False)
+        self.assertEqual(r.returncode, 4)
+        self.assertIn("jane/story/IOS-1-part-2", r.stderr)
+        self.assertEqual(git(wt, "branch", "--show-current", e=env(self.home)), "jane/story/IOS-1-part-2")
+
+    def test_acquire_without_branch_never_moves_a_held_slot(self):
+        repo = self.app_repo()
+        wt = Path(self.acquire(repo, "IOS-1", "--branch", "jane/story/IOS-1-part-2")["worktree"])
+        r = self.run_slots(repo, "acquire", "IOS-1", "--type", "story", "--base", "develop", "--prefix", "jane",
+                           check=False)
+        self.assertEqual(r.returncode, 4)
+        self.assertEqual(git(wt, "branch", "--show-current", e=env(self.home)), "jane/story/IOS-1-part-2")
+
+    def test_simulator_reports_the_held_slot(self):
+        repo = self.app_repo()
+        first = self.acquire(repo, "IOS-1")
+        out = json.loads(self.run_slots(repo, "simulator", "IOS-1").stdout)
+        self.assertEqual((out["slot"], out["worktree"]), ("a", first["worktree"]))
+        self.assertEqual(self.run_slots(repo, "simulator", "IOS-2", check=False).returncode, 4)
+
     def test_release_records_last_branch_and_acquire_prefers_that_warm_slot(self):
         repo = self.app_repo()
         subprocess.run([sys.executable, str(SCRIPTS / "flowconfig.py"), "set", "slots.gdncomm/SellerApp", "2"],
@@ -155,6 +180,22 @@ class PoolTest(unittest.TestCase):
         r = self.run_slots(repo, "rekey", "IOS-100", "IOS-101", "--branch", "jane/story/IOS-101", check=False)
         self.assertEqual(r.returncode, 4)
         self.assertIn("already on origin", r.stderr)
+
+    def test_rekey_refuses_a_detached_head(self):
+        repo = self.app_repo()
+        wt = Path(self.acquire(repo, "IOS-100")["worktree"])
+        git(wt, "switch", "-q", "--detach", e=env(self.home))
+        r = self.run_slots(repo, "rekey", "IOS-100", "IOS-101", "--branch", "jane/story/IOS-101", check=False)
+        self.assertEqual(r.returncode, 4)
+        self.assertIn("detached HEAD", r.stderr)
+
+    def test_rekey_refuses_a_new_branch_that_exists_on_origin(self):
+        repo = self.app_repo()
+        self.acquire(repo, "IOS-100")
+        git(repo, "push", "-q", "origin", "develop:refs/heads/jane/story/IOS-101", e=env(self.home))
+        r = self.run_slots(repo, "rekey", "IOS-100", "IOS-101", "--branch", "jane/story/IOS-101", check=False)
+        self.assertEqual(r.returncode, 4)
+        self.assertIn("already exists on origin", r.stderr)
 
     def test_pr_branch_is_fetched_when_the_clone_only_fetches_its_default_branch(self):
         repo = self.app_repo()
@@ -543,6 +584,18 @@ class PoolTest(unittest.TestCase):
         self.assertEqual(gate("mark-verified", "IOS-1").returncode, 0)
         self.release(repo, "IOS-1", "commit")  # verified: the same work may go in
         self.assertTrue(self.wgit(wt, "log", "-1", "--format=%s", "jane/improvement/IOS-1").startswith("wip: IOS-1"))
+
+    def test_armed_gate_covers_an_unclaimed_part_branch(self):
+        repo = self.app_repo()
+        wt = Path(self.acquire(repo, "IOS-1", "--branch", "jane/story/IOS-1-part-1")["worktree"])
+        (wt / "new.txt").write_text("n\n")
+        subprocess.run([sys.executable, str(SCRIPTS / "ticket_gate.py"), "mark-active", "IOS-1"], cwd=wt, check=True,
+                       capture_output=True, env=env(self.home))
+        self.run_slots(repo, "release", "a")  # frees the claim, keeps the edits and the gate
+        r = self.run_slots(repo, "release", "a", "--dirty-action", "push", check=False)
+        self.assertEqual(r.returncode, 4)
+        self.assertIn("not verified", r.stderr)
+        self.assertEqual(self.wgit(wt, "ls-remote", "--heads", "origin", "*IOS-1*"), "")
 
     def test_acquire_works_without_info_exclude(self):
         repo = self.app_repo()

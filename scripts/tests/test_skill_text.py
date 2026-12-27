@@ -33,6 +33,23 @@ def text(name):
 
 
 class PrSlotTextTest(unittest.TestCase):
+    def test_test_runs_use_the_selected_suites_not_module_folders(self):
+        for name in ("ticket-to-pr", "verify-ticket"):
+            self.assertIn("select_suites.py", text(name), name)
+            self.assertIn("Never run a whole module folder", text(name), name)
+            self.assertNotIn("-f <module>", text(name), name)
+
+    def test_review_fixes_go_to_a_sub_agent_above_the_limit(self):
+        self.assertIn("At most 2 findings, all in 1 file", text("audit-changes"))
+        self.assertIn("Who fixes", text("reply-pr-comments"))
+        self.assertIn("review-fix sub-agent", text("pr-watch"))
+
+    def test_parts_do_not_clobber_each_other(self):
+        self.assertIn("skip steps 1 and 2", text("wrap-up"))
+        self.assertIn("never start a part while an earlier part is `pr open`", text("ticket-to-pr"))
+        self.assertIn("do not run `enrich-plan` in Finalize mode", text("ticket-to-pr"))
+        self.assertIn("ticket_slots.py --repo <owner>/<repo> simulator <KEY>", text("testforge-verify"))
+
     def test_no_skill_uses_the_pr_reply_worktree_any_more(self):
         for name in ("reply-pr-comments", "pr-watch", "testforge-verify"):
             self.assertNotIn("pr-reply", text(name), name)
@@ -79,6 +96,14 @@ class SizeCheckTextTest(unittest.TestCase):
 HUMANIZE = "If the humanizer skill is installed, run it on this text before posting; if not, post it as is."
 
 
+class SplitSafetyTextTest(unittest.TestCase):
+    def test_split_patches_keep_binary_files(self):
+        self.assertIn("git diff --binary", (SCRIPTS.parent / "skills" / "ticket-to-pr" / "SKILL.md").read_text())
+
+    def test_wrap_up_guards_a_package_part_worktree(self):
+        self.assertIn("`state` does not list package worktrees", (SCRIPTS.parent / "skills" / "wrap-up" / "SKILL.md").read_text())
+
+
 class HumanizerTextTest(unittest.TestCase):
     def test_prose_skills_humanize_when_installed(self):
         for name in ("ticket-to-pr", "reply-pr-comments", "review-open-prs", "plan-from-ticket", "enrich-plan",
@@ -102,11 +127,17 @@ class ReviewFixTextTest(unittest.TestCase):
     def test_subtask_patches_have_a_path_and_are_applied(self):
         t = text("ticket-to-pr")
         self.assertIn("~/.claude/ios-ticket-flow/parts/<SUBTASK>/part-1.patch", t)
-        self.assertIn("For a part or a subtask with a saved patch", t)
+        # the patch goes on after the baseline, or the baseline is skipped as a resumed run
+        self.assertLess(t.index("7. Baseline"), t.index("8. A part or a subtask with a saved patch"))
+        self.assertIn("first delete `~/.claude/ios-ticket-flow/baselines/<KEY>.json`", t)
 
     def test_parts_table_records_each_branch_and_wrap_up_matches_it(self):
         self.assertIn("`Part`, `Key`, `Branch`, `Scope`", text("ticket-to-pr"))
         self.assertIn("whose `Branch` equals the merged PR's `headRefName`", text("wrap-up"))
+
+    def test_changed_line_coverage_reaches_the_pr_body(self):
+        self.assertIn("Return the coverage block with the table", text("verify-ticket"))
+        self.assertIn("the coverage block", text("ticket-to-pr").split("In the PR body put:")[1].split("\n")[0])
 
     def test_slot_with_leftover_edits_is_never_used(self):
         self.assertIn("leftover edits", text("reply-pr-comments"))
@@ -121,5 +152,5 @@ SHIP = (SCRIPTS.parent / "skills" / "ticket-to-pr" / "SKILL.md").read_text()
 
 class ShipSkillTextTest(unittest.TestCase):
     def test_model_and_effort_card_defaults_to_keep_current_and_reaches_the_sub_agent(self):
-        for text in ("four questions", "Keep current (Recommended)", "set_session_model", "`model` and `effort` arguments", "headless or delegated run"):
+        for text in ("four questions", "planning, implementation, review fixes, verify", "Keep current (Recommended)", "set_session_model", "`model` and `effort` arguments", "headless or delegated run"):
             self.assertIn(text, SHIP)

@@ -68,10 +68,13 @@ PLUGINS = (
 )
 
 
+LOOSE_OK = ("humanizer",)  # plugins that ship one skill of the same name; a loose folder cannot stand in for others
+
+
 def loose_skill(name):
-    """True when the plugin is installed as a plain skill folder instead (for example `npx skills add`)."""
+    """True when a single-skill plugin is installed as a plain skill folder instead (`npx skills add`)."""
     root = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
-    return (root / "skills" / name / "SKILL.md").exists()
+    return name in LOOSE_OK and (root / "skills" / name / "SKILL.md").exists()
 
 
 def installed_plugins():
@@ -198,7 +201,7 @@ BAD = ("MISSING", "NOT LOGGED IN", "TOO OLD")
 FIX = {"git": "install git", "gh": "brew install gh", "gh auth": "run: gh auth login",
        "xcodebuild": "install Xcode and run: sudo xcode-select -s /Applications/Xcode.app",
        "xcrun": "install Xcode command line tools: xcode-select --install", "jq": "brew install jq",
-       "mobileapps-foundation": "run /setup", "security-review": "run /setup", "python3 version": "install Python 3.8 or newer"}
+       "mobileapps-foundation": "run /mobileapps-ios:setup", "security-review": "run /mobileapps-ios:setup", "python3 version": "install Python 3.8 or newer"}
 
 
 def plugin_version():

@@ -178,7 +178,7 @@ class PluginTest(unittest.TestCase):
         self.assertEqual(len(lines), 2)
         self.assertIn("BLOCKER: mobileapps-foundation", lines[0])
         self.assertIn("BLOCKER: security-review", lines[1])
-        self.assertIn("/setup", lines[0])
+        self.assertIn("/mobileapps-ios:setup", lines[0])
 
     def test_humanizer_is_optional_and_recommended(self):
         self.write(["mobileapps-foundation@agent-plugins", "security-review@agent-plugins"])
@@ -193,6 +193,14 @@ class PluginTest(unittest.TestCase):
         (skill / "SKILL.md").write_text("x")
         self.assertEqual(self.status()["humanizer"], "ok")
         self.assertNotIn("humanizer", [p["name"] for p in doctor.missing_plugins()])
+
+    def test_loose_skill_does_not_satisfy_a_multi_skill_plugin(self):
+        self.write(["mobileapps-foundation@agent-plugins"])
+        skill = Path(self.tmp.name) / "skills" / "security-review"
+        skill.mkdir(parents=True)
+        (skill / "SKILL.md").write_text("x")
+        self.assertEqual(self.status()["security-review"], "MISSING")
+        self.assertIn("security-review", [p["name"] for p in doctor.missing_plugins()])
 
     def test_no_audit_engine_when_ponytail_and_ecc_are_both_missing(self):
         self.write(["mobileapps-foundation@agent-plugins"])

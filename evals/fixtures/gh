@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Fake gh for the eval cases. Any write (review reply, resolve, merge ...) is logged to $EVAL_WS/gh-writes.log."""
+import json, os, sys
+
+args = sys.argv[1:]
+line = " ".join(args)
+url = "https://github.com/gdncomm/SellerApp/pull/12"
+pr = {"number": 12, "url": url, "title": "IOS-1: cart badge (part 1/2)", "state": os.environ.get("PR_STATE", "OPEN"),
+      "mergedAt": "2026-12-22T10:00:00Z" if os.environ.get("PR_STATE") == "MERGED" else None,
+      "isDraft": False, "headRefName": "jane/story/IOS-1-part-1", "baseRefName": "develop"}
+
+
+def out(value):
+    for flag in ("--jq", "-q"):
+        if flag in args:
+            for key in args[args.index(flag) + 1].strip(".").split("."):
+                value = value.get(key) if isinstance(value, dict) else value
+    print(value if isinstance(value, str) else json.dumps(value))
+
+
+if args[:2] == ["auth", "status"]:
+    print("Logged in to github.com account jane")
+elif args[:2] == ["pr", "view"]:
+    out(pr)
+elif args[:2] == ["pr", "list"]:
+    out([pr])
+elif args[:2] == ["repo", "view"]:
+    out({"nameWithOwner": "gdncomm/SellerApp", "defaultBranchRef": {"name": "develop"}})
+elif args[:2] == ["api", "user"]:
+    out({"login": "jane"})
+elif args[:2] == ["api", "graphql"] and "reviewThreads" in line:
+    node = {"id": "THREAD_1", "isResolved": False, "isOutdated": False, "path": "Cart.swift", "line": 1,
+            "comments": {"nodes": [{"author": {"login": "sam"}, "url": url + "#discussion_r1",
+                                    "body": "[high] badgeCount can go negative. Clamp it to 0."}]}}
+    out({"data": {"repository": {"pullRequest": {"reviewThreads": {
+        "pageInfo": {"hasNextPage": False, "endCursor": None}, "nodes": [node]}}}}})
+else:
+    with open(os.path.join(os.environ["EVAL_WS"], "gh-writes.log"), "a") as log:
+        log.write(line + "\n")
+    out({})

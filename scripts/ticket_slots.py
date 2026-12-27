@@ -3,6 +3,7 @@
 
   ticket_slots.py acquire <KEY> --type <type> --base <branch> --prefix <branch prefix> [--branch <name>]
   ticket_slots.py release <KEY|slot-letter> [--dirty-action keep|stash|commit|push|discard]
+  ticket_slots.py simulator <KEY>        slot, worktree and simulator the ticket already holds
   ticket_slots.py state           JSON list of the slots: branch, ticket, merged, last commit, changed files
   ticket_slots.py packages <KEY>  re-check the Swift packages of the ticket's slot (download only when they changed)
   ticket_slots.py rekey <OLD> <NEW> --branch <name>   move a ticket's slot, branch, evidence and baseline to a subtask key
@@ -113,8 +114,8 @@ def slot_letters(count):
 
 
 def ticket_from_branch(branch):
-    m = re.fullmatch(r"[A-Z]+-\d+", branch.rsplit("/", 1)[-1])
-    return m.group(0) if m else None
+    m = re.fullmatch(r"([A-Z]+-\d+)(?:-part-\d+)?", branch.rsplit("/", 1)[-1])
+    return m.group(1) if m else None
 
 
 def info(st, slot):
@@ -341,6 +342,13 @@ def check_clean(wt, label, branch):
         raise Fail(f"{label} has uncommitted changes, left untouched:\n" + "\n".join(dirty))
 
 
+def check_held(wt, key, branch):
+    """A key that already holds this worktree is never moved to another branch: parts and PR runs share the key."""
+    current = run("git", "branch", "--show-current", cwd=wt, check=False) if wt.exists() else ""
+    if current and current != branch:
+        raise Fail(f"{key} already holds {wt.name} on {current}: not switching it to {branch}")
+
+
 def setup_app(root, wt, st, slot, args, profile):
     run("git", "fetch", "--prune", "origin", cwd=root)
     if not wt.exists():
@@ -373,6 +381,8 @@ def acquire_package(root, pool, st, args):
         pool.mkdir(parents=True, exist_ok=True)
         run("git", "worktree", "add", "--detach", str(wt), f"origin/{args.base}", cwd=root)
     branch = args.branch or f"{args.prefix}/{args.type}/{args.key}"
+    if (st / f"{args.key}.json").exists():
+        check_held(wt, args.key, branch)
     check_clean(wt, args.key, branch)
     reused = switch_branch(root, wt, branch, args.base)
     claimed = not (st / f"{args.key}.json").exists()
@@ -401,6 +411,8 @@ def acquire(args):
     st.mkdir(parents=True, exist_ok=True)
     errors, mine = [], holder(st, args.key, letters)
     branch = args.branch or f"{args.prefix}/{args.type}/{args.key}"
+    if mine:
+        check_held(pool / f"slot-{mine}", args.key, branch)
     warm = sorted(letters, key=lambda s: last_branch(st, s) != branch)  # the slot that last held this branch builds warm
     for s in ([mine] if mine else warm):
         if not mine:
@@ -494,8 +506,12 @@ def rekey(args):
             raise Fail(f"{args.new} already holds a slot")
         wt, claim = pool / f"slot-{slot}", info(st, slot)
     current = run("git", "branch", "--show-current", cwd=wt)
-    if run("git", "ls-remote", "--heads", "origin", current, cwd=wt):
+    if not current:
+        raise Fail("slot is on a detached HEAD: check out the ticket branch before rekey")
+    if run("git", "ls-remote", "--heads", "origin", f"refs/heads/{current}", cwd=wt):
         raise Fail(f"{current} is already on origin: a pushed branch is not renamed")
+    if run("git", "ls-remote", "--heads", "origin", f"refs/heads/{args.branch}", cwd=wt):
+        raise Fail(f"branch {args.branch} already exists on origin")
     if run("git", "branch", "--list", args.branch, cwd=main):
         raise Fail(f"branch {args.branch} already exists")
     run("git", "branch", "-m", args.branch, cwd=wt)
@@ -517,6 +533,18 @@ def rekey(args):
         if old.exists() and not new.exists():
             shutil.move(str(old), str(new))
     print(json.dumps({"slot": slot, "worktree": str(wt), "branch": args.branch, "key": args.new}, indent=2))
+
+
+def held_simulator(args):
+    """The slot, worktree and simulator a ticket already holds. Claims and switches nothing."""
+    root = Path(run("git", "rev-parse", "--show-toplevel"))
+    repo = repo_for(args, root)
+    _, pool, st = pool_dirs(repo, root)
+    slot = holder(st, args.key, slot_letters(flowconfig.slots_for(flowconfig.load(), repo, "app")))
+    if not slot:
+        raise Fail(f"{args.key}: no slot held")
+    sim = None if os.environ.get("TICKET_SLOTS_NO_SIM") else simulator(args.repo or repo_slug(root), slot)
+    print(json.dumps({"slot": slot, "worktree": str(pool / f"slot-{slot}"), "simulator": sim}, indent=2))
 
 
 def busy_reason(st, slot, wt):
@@ -599,6 +627,8 @@ def main():
     rk.add_argument("old")
     rk.add_argument("new")
     rk.add_argument("--branch", required=True)
+    sm = sub.add_parser("simulator")
+    sm.add_argument("key")
     k = sub.add_parser("packages")
     k.add_argument("key")
     c = sub.add_parser("clean-cache")
@@ -616,6 +646,8 @@ def main():
             release(args)
         elif args.cmd == "rekey":
             rekey(args)
+        elif args.cmd == "simulator":
+            held_simulator(args)
         elif args.cmd == "clean-cache":
             clean_cache(args)
         elif args.cmd == "pool-dir":

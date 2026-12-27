@@ -27,9 +27,11 @@ Read the ticket with `getJiraIssue` (Atlassian MCP; `discover` if a tool is not 
 4. Print one line: `Jira <KEY>: <from> -> <to>` or `Jira <KEY>: not moved (<reason and the transitions offered>)`.
 
 ## 3. Clean up
+Not the last part (section 1b), and `python3 <scripts>/ticket_slots.py state` shows a slot holding `<KEY>` on a branch other than the merged PR's `headRefName`: the next part owns that slot and the gate, so skip steps 1 and 2 and say so. `state` does not list package worktrees. For a package repo, skip them the same way when `git -C <pool>/<KEY> branch --show-current` (`<pool>` from `ticket_slots.py --repo <repo> pool-dir`) prints a branch other than that `headRefName`.
+
 1. `python3 <scripts>/ticket_gate.py clear <KEY>` (safe when nothing is armed).
 2. `python3 <scripts>/ticket_slots.py --repo <repo> release <KEY> --dirty-action discard`, run inside a checkout of that repo (it prints `no slot held` when the slot is already free, which is fine; it keeps the warm worktree and DerivedData of an app repo for the next ticket, and removes a clean package worktree). Leftover uncommitted changes in the slot are discarded here, and only here, because step 1 confirmed the PR is merged. `discard` saves a patch to `<pool>/.jira-archive` first and never touches DerivedData or packages: put the patch path in the report. If it cannot save the patch it discards nothing: report that and name the files.
-3. Archive the plan: move `~/.claude/ios-ticket-flow/plans/<KEY>-*.md` to `~/.claude/ios-ticket-flow/plans/done/`. Leave `evidence/<KEY>/` where it is. When `~/.claude/ios-ticket-flow/evidence` is above 5 GB (`du -sk`), add one line to the report that points to `/clean`; delete nothing.
+3. Archive the plan: move `~/.claude/ios-ticket-flow/plans/<KEY>-*.md` to `~/.claude/ios-ticket-flow/plans/done/`. Leave `evidence/<KEY>/` where it is. When `~/.claude/ios-ticket-flow/evidence` is above 5 GB (`du -sk`), add one line to the report that points to `/mobileapps-ios:clean`; delete nothing.
 
 ## 4. Report
 One short block: PR and merge time, the Jira line, slot released or kept (and why), plan archived.

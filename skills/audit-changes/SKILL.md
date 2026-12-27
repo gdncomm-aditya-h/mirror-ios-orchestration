@@ -19,6 +19,14 @@ Map every finding to one tier:
 - **should fix**: real risk or quality problem. Missing test for risky code, slow path, needless code.
 - **nice to have**: style, polish, optional cleanup.
 
+## Who fixes
+Every loop below triages in this session. Who edits depends on the size of that round's must fix and should fix findings:
+- At most 2 findings, all in 1 file: fix them here.
+- Anything larger: a review-fix sub-agent edits, so the edits and their output stay out of this session's context. Launch it with the `Agent` tool (`general-purpose`, foreground). Pass the review-fix pick as the tool's `model` and `effort` arguments when the engineer made one (`ticket-to-pr` section 1, step 8); else pass nothing.
+- The brief names the worktree path (every command runs in it, with absolute paths), each finding with its file, line and tier, and the rules: fix only these findings, follow the codebase pattern, use the repo's codegen skills (`swift-codegen` for Swift), build and test only on the slot's simulator, never commit, push or post, never ask the engineer anything (return `BLOCKER: <failure>, <error line>, <recommended fix>`). It returns at most 15 lines: files changed, findings not fixed and why.
+- Check its work with `git status --short` and `git diff --stat`, never on the report alone. Send a follow-up round to the same sub-agent with `SendMessage`.
+- No `Agent` tool, or this skill already runs inside a sub-agent: fix here and say so.
+
 ## Loop 1: audit
 1. Run the audit engine on the changes. Tell it to limit scope to the changes and to label each finding must fix / should fix / nice to have.
 2. Stop the loop when the result is "good to ship", or only nice to haves remain.
