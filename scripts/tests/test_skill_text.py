@@ -34,10 +34,15 @@ def text(name):
 
 class PrSlotTextTest(unittest.TestCase):
     def test_test_runs_use_the_selected_suites_not_module_folders(self):
+        self.assertIn("select_suites.py", text("verify-ticket"))
+        self.assertIn("Never run a whole module folder", text("verify-ticket"))
         for name in ("ticket-to-pr", "verify-ticket"):
-            self.assertIn("select_suites.py", text(name), name)
-            self.assertIn("Never run a whole module folder", text(name), name)
             self.assertNotIn("-f <module>", text(name), name)
+
+    def test_the_base_runs_only_for_red_tests(self):
+        self.assertNotIn("module_gate.py snapshot", text("ticket-to-pr"))
+        for needed in ("No red test", "base_park.py park <KEY>", "base_park.py restore <KEY>", "Rebuild"):
+            self.assertIn(needed, text("verify-ticket"))
 
     def test_review_fixes_go_to_a_sub_agent_above_the_limit(self):
         self.assertIn("At most 2 findings, all in 1 file", text("audit-changes"))
@@ -127,9 +132,6 @@ class ReviewFixTextTest(unittest.TestCase):
     def test_subtask_patches_have_a_path_and_are_applied(self):
         t = text("ticket-to-pr")
         self.assertIn("~/.claude/ios-ticket-flow/parts/<SUBTASK>/part-1.patch", t)
-        # the patch goes on after the baseline, or the baseline is skipped as a resumed run
-        self.assertLess(t.index("7. Baseline"), t.index("8. A part or a subtask with a saved patch"))
-        self.assertIn("first delete `~/.claude/ios-ticket-flow/baselines/<KEY>.json`", t)
 
     def test_parts_table_records_each_branch_and_wrap_up_matches_it(self):
         self.assertIn("`Part`, `Key`, `Branch`, `Scope`", text("ticket-to-pr"))

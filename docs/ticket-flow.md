@@ -68,7 +68,7 @@ The slots are named `slot-a` to `slot-d` and live on after release, with their D
 
 A package repo gets one plain worktree per ticket, with no simulator. If every slot is busy or dirty, Claude stops and asks you. For a dirty slot it shows the branch, the ticket and the changed files, and you pick stash, commit, commit and push, clear or something else. For a locked slot it offers to release the oldest one. See the [slot cleanup flow](slot-cleanup-flow.html).
 
-`enrich-plan` then saves the approved plan and turns the gate on for this ticket. In an app repo, Claude then runs the unit tests of the modules the plan names, on the unchanged code, and saves their coverage and test results as the baseline for `verify-ticket`. If that run fails, the ticket has no baseline and the run goes on.
+`enrich-plan` then saves the approved plan and turns the gate on for this ticket. No tests run before the code is written.
 
 ### 5. Implement and audit
 
@@ -78,7 +78,7 @@ A sub-agent implements from the one approved plan, so the edits stay out of the 
 
 `verify-ticket` runs in a sub-agent that returns only the result table and the evidence paths. It re-checks the Swift packages before the first build and runs the checks that fit the repo profile. Where it would ask you something, it returns a `BLOCKER:` line and the main session asks.
 
-- An app repo gets lint that reports only the violations the change added, build, the unit suites named in the plan, the unit tests of every module the diff touches (no test that passed before may fail, and a module's coverage may not fall more than 0.1 points below the baseline taken before the code was written), the UI tests named in the plan, click tests in the slot's simulator, a design comparison and a wording check against the copy sheet. The design comparison is advisory and cannot fail the gate alone.
+- An app repo gets lint that reports only the violations the change added, build, the unit suites related to the change (a red test is run again on the untouched base, and only the ones the change broke fail the gate), the UI tests named in the plan, click tests in the slot's simulator, a design comparison and a wording check against the copy sheet. The design comparison is advisory and cannot fail the gate alone.
 - A package repo gets a build and test on the package scheme, then lint.
 - The test target must compile. A target that does not compile is a failed check, never a skipped one. After two fix rounds the gate waits for your written override reason, and the PR carries the label `tests-unverified` and the reason.
 - Before any credential is typed, Claude reads the environment name from the app screen, says it, and keeps the screenshot. If it is not `uatb` it switches it. If it cannot switch or find the indicator, it asks you once.

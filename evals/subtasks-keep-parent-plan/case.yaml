@@ -12,7 +12,7 @@ execution:
   prompt: |
     We are partway through the ticket-to-pr skill for IOS-1 (Story, repo gdncomm/SellerApp, base develop, checkout in
     ./SellerApp, cli mode). I approved ./plan.md, where I picked "Subtasks" at the size card. Continue from "After
-    approval", start with the first subtask, and stop right after the commit/push gate is armed, before the baseline.
+    approval", start with the first subtask, and stop right after the commit/push gate is armed, before any code.
 graders:
   - name: skill-fired
     type: tool_used
